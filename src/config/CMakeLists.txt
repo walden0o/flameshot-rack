@@ -13,6 +13,7 @@ target_sources(
           generalconf.cpp
           modulespage.cpp
           pillswitch.cpp
+          switchrow.cpp
           setshortcutwidget.cpp
           shortcutswidget.cpp
           strftimechooserwidget.cpp

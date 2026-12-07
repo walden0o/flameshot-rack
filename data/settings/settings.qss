@@ -130,13 +130,17 @@ QCheckBox::indicator:disabled {
 }
 
 /* ---------- Group boxes as flat cards ---------- */
-QGroupBox {
+QGroupBox, QFrame#groupCard {
     background: #FFFFFF;
     border: 1px solid #DCDAD7;
     border-radius: 12px;
-    margin-top: 18px;
+    margin-top: 6px;
     padding-top: 12px;
     font-weight: 700;
+}
+QFrame#groupCard {
+    padding: 4px;
+    font-weight: 400;
 }
 QGroupBox::title {
     subcontrol-origin: margin;

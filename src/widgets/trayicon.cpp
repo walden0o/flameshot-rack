@@ -113,6 +113,40 @@ void TrayIcon::initMenu()
 {
     m_menu = new QMenu();
 
+    // Match the settings-window design tokens: white card, rounded corners,
+    // blue-accent hover.
+    const QString menuStyle = QStringLiteral("QMenu {"
+                                             "  background: #FFFFFF;"
+                                             "  border: 1px solid #DCDAD7;"
+                                             "  border-radius: 10px;"
+                                             "  padding: 6px;"
+                                             "}"
+                                             "QMenu::item {"
+                                             "  padding: 6px 24px 6px 12px;"
+                                             "  border-radius: 6px;"
+                                             "  color: #2C2C2C;"
+                                             "}"
+                                             "QMenu::item:selected {"
+                                             "  background: #EBF3FD;"
+                                             "  color: #1B1B1B;"
+                                             "}"
+                                             "QMenu::item:disabled {"
+                                             "  color: #9B9B9B;"
+                                             "}"
+                                             "QMenu::separator {"
+                                             "  height: 1px;"
+                                             "  background: #F0EFEE;"
+                                             "  margin: 6px 10px;"
+                                             "}"
+                                             "QMenu::icon {"
+                                             "  padding-left: 6px;"
+                                             "}"
+                                             "QMenu::indicator {"
+                                             "  width: 16px;"
+                                             "  height: 16px;"
+                                             "}");
+    m_menu->setStyleSheet(menuStyle);
+
     m_captureAction = new QAction(tr("&Take Screenshot"), this);
 
     updateCaptureActionShortcut();

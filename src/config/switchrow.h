@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 flameshot-rack contributors
+
+#pragma once
+
+#include <QCheckBox>
+
+// A settings row that looks like a GNOME/macOS switch row — label on the
+// left, pill switch on the right — while remaining a plain QCheckBox
+// externally, so existing state/signal code keeps working unchanged.
+class SwitchRow : public QCheckBox
+{
+    Q_OBJECT
+public:
+    explicit SwitchRow(const QString& text, QWidget* parent = nullptr);
+
+    QSize sizeHint() const override;
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+};

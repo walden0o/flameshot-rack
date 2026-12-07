@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 flameshot-rack contributors
+
+#include "switchrow.h"
+
+#include <QPainter>
+
+namespace {
+constexpr int ROW_HEIGHT = 36;
+constexpr int PILL_W = 42;
+constexpr int PILL_H = 24;
+constexpr int H_MARGIN = 12;
+}
+
+SwitchRow::SwitchRow(const QString& text, QWidget* parent)
+  : QCheckBox(text, parent)
+{
+    setCursor(Qt::PointingHandCursor);
+}
+
+QSize SwitchRow::sizeHint() const
+{
+    return { 200, ROW_HEIGHT };
+}
+
+void SwitchRow::paintEvent(QPaintEvent*)
+{
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const QRect r = rect();
+
+    if (underMouse() && isEnabled()) {
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor("#F0EFEE"));
+        p.drawRoundedRect(r.adjusted(2, 1, -2, -1), 6, 6);
+    }
+
+    // label
+    p.setPen(isEnabled() ? QColor("#2C2C2C") : QColor("#9B9B9B"));
+    QRect textRect = r.adjusted(H_MARGIN, 0, -(PILL_W + H_MARGIN * 2), 0);
+    const QString elided =
+      fontMetrics().elidedText(text(), Qt::ElideRight, textRect.width());
+    p.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, elided);
+
+    // pill
+    const int pillX = r.right() - H_MARGIN - PILL_W + 1;
+    const int pillY = r.center().y() - PILL_H / 2;
+    const QRectF track(pillX, pillY, PILL_W, PILL_H);
+    const bool on = isChecked();
+
+    p.setPen(Qt::NoPen);
+    QColor trackColor(on ? "#3584E4" : "#DCDAD7");
+    if (!isEnabled()) {
+        trackColor.setAlpha(120);
+    }
+    p.setBrush(trackColor);
+    p.drawRoundedRect(track, PILL_H / 2.0, PILL_H / 2.0);
+
+    const qreal knobR = 9;
+    const qreal knobX =
+      on ? track.right() - knobR - 3 : track.left() + knobR + 3;
+    p.setBrush(QColor("#FFFFFF"));
+    p.drawEllipse(QPointF(knobX, track.center().y()), knobR, knobR);
+}
