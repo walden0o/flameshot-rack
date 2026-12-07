@@ -164,10 +164,30 @@ QComboBox:hover, QLineEdit:hover, QSpinBox:hover {
 QAbstractSpinBox {
     padding-right: 20px;
 }
-QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {
-    width: 16px;
-    border: none;
+QAbstractSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 18px;
+    border-left: 1px solid #DCDAD7;
+    border-bottom: 1px solid #DCDAD7;
     background: transparent;
+}
+QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 18px;
+    border-left: 1px solid #DCDAD7;
+    background: transparent;
+}
+QAbstractSpinBox::up-arrow {
+    image: url(:/img/settings/spin_up.svg);
+    width: 8px;
+    height: 8px;
+}
+QAbstractSpinBox::down-arrow {
+    image: url(:/img/settings/spin_down.svg);
+    width: 8px;
+    height: 8px;
 }
 QComboBox:focus, QLineEdit:focus, QSpinBox:focus {
     border: 2px solid #3584E4;
