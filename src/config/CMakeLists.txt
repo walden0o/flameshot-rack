@@ -12,6 +12,7 @@ target_sources(
           filenameeditor.cpp
           generalconf.cpp
           modulespage.cpp
+          pillswitch.cpp
           setshortcutwidget.cpp
           shortcutswidget.cpp
           strftimechooserwidget.cpp

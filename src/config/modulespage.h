@@ -5,7 +5,7 @@
 
 #include <QWidget>
 
-class QCheckBox;
+class PillSwitch;
 class QLabel;
 
 // The landing page of the settings window: one rich card per feature
@@ -20,22 +20,16 @@ public:
     void updateComponents();
 
 private:
-    struct ModuleRow
-    {
-        QCheckBox* toggle;
-        QLabel* dot;
-    };
-
     QWidget* createModuleCard(const QString& iconPath,
                               const QString& title,
                               const QString& description,
                               bool checked,
                               QLabel** dotOut,
-                              QCheckBox** toggleOut);
+                              PillSwitch** toggleOut);
 
-    QCheckBox* m_screenshotToggle;
-    QCheckBox* m_clipboardToggle;
-    QCheckBox* m_rackToggle;
+    PillSwitch* m_screenshotToggle;
+    PillSwitch* m_clipboardToggle;
+    PillSwitch* m_rackToggle;
     QLabel* m_screenshotDot;
     QLabel* m_clipboardDot;
     QLabel* m_rackDot;

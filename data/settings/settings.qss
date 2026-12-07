@@ -89,6 +89,8 @@ QFrame#moduleCard:hover {
 QCheckBox#moduleSwitch {
     spacing: 0;
     background: transparent;
+    /* Qt still paints the check glyph over the border-image; hide it. */
+    color: transparent;
 }
 QCheckBox#moduleSwitch::indicator {
     width: 42px;
@@ -158,6 +160,14 @@ QComboBox, QLineEdit, QSpinBox {
 }
 QComboBox:hover, QLineEdit:hover, QSpinBox:hover {
     border-color: #B8B6B3;
+}
+QAbstractSpinBox {
+    padding-right: 20px;
+}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {
+    width: 16px;
+    border: none;
+    background: transparent;
 }
 QComboBox:focus, QLineEdit:focus, QSpinBox:focus {
     border: 2px solid #3584E4;

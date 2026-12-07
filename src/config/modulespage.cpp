@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
 #include "modulespage.h"
+#include "config/pillswitch.h"
 #include "utils/confighandler.h"
 
 #include <QCheckBox>
@@ -97,7 +98,7 @@ QWidget* ModulesPage::createModuleCard(const QString& iconPath,
                                        const QString& description,
                                        bool checked,
                                        QLabel** dotOut,
-                                       QCheckBox** toggleOut)
+                                       PillSwitch** toggleOut)
 {
     auto* card = new QFrame(this);
     card->setObjectName(QStringLiteral("moduleCard"));
@@ -133,8 +134,7 @@ QWidget* ModulesPage::createModuleCard(const QString& iconPath,
     textBlock->addWidget(desc);
     row->addLayout(textBlock, 1);
 
-    auto* toggle = new QCheckBox(card);
-    toggle->setObjectName(QStringLiteral("moduleSwitch"));
+    auto* toggle = new PillSwitch(card);
     toggle->setAccessibleName(title);
     toggle->setAccessibleDescription(description);
     toggle->setChecked(checked);

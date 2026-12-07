@@ -73,7 +73,7 @@ ConfigWindow::ConfigWindow(QWidget* parent)
     if (QGuiApplication::platformName() == QLatin1String("xcb")) {
         m_modulesPage = new ModulesPage();
         addPage(m_modulesPage,
-                QIcon(modifier + "config.svg"),
+                QIcon(QStringLiteral(":/img/settings/nav_modules.svg")),
                 tr("Modules"),
                 m_modulesTab);
     }
