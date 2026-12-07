@@ -478,8 +478,11 @@ int main(int argc, char* argv[])
         !ConfigHandler().screenshotEnabled()) {
         // Without this early exit the process would enter the event loop
         // with no window and hang forever.
-        AbstractLogger::error() << QObject::tr(
-          "Screenshot capture is disabled in the configuration");
+        // Stderr only: this is a CLI error, and the process exits before a
+        // desktop notification could be delivered.
+        AbstractLogger::error(AbstractLogger::Stderr)
+          << QObject::tr(
+               "Screenshot capture is disabled in the configuration");
         return 1;
     }
     if (parser.isSet(helpOption) || parser.isSet(versionOption)) {
