@@ -20,6 +20,7 @@ private:
     void initMenu();
     void initScreenMenu();
     void updateCaptureActionShortcut();
+    void updateModuleVisibility();
 #if !defined(DISABLE_UPDATE_CHECKER)
     void updateCheckUpdatesMenuVisibility();
 #endif

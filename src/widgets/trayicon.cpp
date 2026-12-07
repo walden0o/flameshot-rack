@@ -90,7 +90,11 @@ TrayIcon::TrayIcon(QObject* parent)
     connect(ConfigHandler::getInstance(),
             &ConfigHandler::fileChanged,
             this,
-            [this]() { updateCaptureActionShortcut(); });
+            [this]() {
+                updateCaptureActionShortcut();
+                updateModuleVisibility();
+            });
+    updateModuleVisibility();
 }
 
 TrayIcon::~TrayIcon()
@@ -217,6 +221,15 @@ void TrayIcon::initMenu()
     m_menu->addAction(m_infoAction);
     m_menu->addSeparator();
     m_menu->addAction(quitAction);
+}
+
+// Screenshot capture and the launcher belong to the screenshot module;
+// hide their entries when the user turns that module off.
+void TrayIcon::updateModuleVisibility()
+{
+    const bool screenshots = ConfigHandler().screenshotEnabled();
+    m_captureAction->setVisible(screenshots);
+    m_launcherAction->setVisible(screenshots);
 }
 
 void TrayIcon::updateCaptureActionShortcut()

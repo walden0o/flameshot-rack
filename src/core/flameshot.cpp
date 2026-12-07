@@ -141,6 +141,9 @@ Flameshot* Flameshot::instance()
 
 CaptureWidget* Flameshot::gui(const CaptureRequest& req)
 {
+    if (!ConfigHandler().screenshotEnabled()) {
+        return nullptr;
+    }
     if (!resolveAnyConfigErrors()) {
         return nullptr;
     }
@@ -216,6 +219,9 @@ CaptureWidget* Flameshot::gui(const CaptureRequest& req)
 
 void Flameshot::screen(CaptureRequest req, const int screenNumber)
 {
+    if (!ConfigHandler().screenshotEnabled()) {
+        return;
+    }
     if (!resolveAnyConfigErrors()) {
         return;
     }
@@ -272,6 +278,9 @@ void Flameshot::screen(CaptureRequest req, const int screenNumber)
 
 void Flameshot::full(const CaptureRequest& req)
 {
+    if (!ConfigHandler().screenshotEnabled()) {
+        return;
+    }
     if (!resolveAnyConfigErrors()) {
         return;
     }
@@ -290,6 +299,9 @@ void Flameshot::full(const CaptureRequest& req)
 
 void Flameshot::launcher()
 {
+    if (!ConfigHandler().screenshotEnabled()) {
+        return;
+    }
     if (!resolveAnyConfigErrors()) {
         return;
     }

@@ -128,12 +128,10 @@ FlameshotDaemon::FlameshotDaemon()
                 ConfigHandler config;
                 enableTrayIcon(!config.disabledTrayIcon());
                 m_persist = !config.autoCloseIdleDaemon();
-                setRackEnabled(config.rackEnabled());
+                updateRackService();
                 if (m_rack && m_rack->window()) {
                     m_rack->window()->setDisplayMode(config.rackDisplayMode());
                     m_rack->window()->setPosition(config.rackPosition());
-                    m_rack->setClipboardHistoryEnabled(
-                      config.rackClipboardHistory());
                 }
             });
 
@@ -151,7 +149,7 @@ void FlameshotDaemon::start()
         // Tray icon needs FlameshotDaemon::instance() to be non-null
         m_instance->initTrayIcon();
         qApp->setQuitOnLastWindowClosed(false);
-        m_instance->setRackEnabled(ConfigHandler().rackEnabled());
+        m_instance->updateRackService();
     }
 }
 
@@ -409,6 +407,28 @@ void FlameshotDaemon::attachRack(const QPixmap& pixmap)
         attachRackService();
     }
     m_rack->addScreenshot(pixmap.toImage());
+}
+
+// The rack service hosts both the rack window and clipboard history
+// recording; it must run when either feature is on, even if the rack
+// window itself is disabled.
+void FlameshotDaemon::updateRackService()
+{
+    ConfigHandler config;
+    const bool wantService =
+      config.rackEnabled() || config.rackClipboardHistory();
+    if (wantService && rackPlatformSupported()) {
+        if (!m_rack) {
+            attachRackService();
+        }
+        m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
+        setRackEnabled(config.rackEnabled());
+        return;
+    }
+    setRackEnabled(false);
+    if (m_rack) {
+        m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
+    }
 }
 
 void FlameshotDaemon::setRackEnabled(bool enabled)

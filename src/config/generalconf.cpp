@@ -72,6 +72,7 @@ GeneralConf::GeneralConf(QWidget* parent)
     initCopyPathAfterSave();
 
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+    initModuleSettings();
     initRackSettings();
 #endif
 #ifdef ENABLE_IMGUR
@@ -149,8 +150,9 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
 #endif
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     m_useX11LegacyScreenshot->setChecked(config.useX11LegacyScreenshot());
-    m_rackEnabled->setChecked(config.rackEnabled());
-    m_rackClipboardHistory->setChecked(config.rackClipboardHistory());
+    m_screenshotEnabled->setChecked(config.screenshotEnabled());
+    m_clipboardModule->setChecked(config.rackClipboardHistory());
+    m_rackModule->setChecked(config.rackEnabled());
     m_rackDisplayMode->setCurrentIndex(
       config.rackDisplayMode() == QStringLiteral("always") ? 1 : 0);
     m_rackPosition->setCurrentIndex(
@@ -718,21 +720,49 @@ void GeneralConf::addSettingLayout(QLayout* layout)
     m_groupLayout->addLayout(layout);
 }
 
+void GeneralConf::initModuleSettings()
+{
+#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+    beginGroup(tr("Modules"));
+    auto* layout = m_groupLayout;
+    QWidget* group = m_groupLayout->parentWidget();
+
+    m_screenshotEnabled =
+      new QCheckBox(tr("Screenshot capture and annotation"), group);
+    m_screenshotEnabled->setToolTip(
+      tr("Turning this off disables the tray capture entry, the launcher "
+         "and every screenshot trigger"));
+    connect(m_screenshotEnabled, &QCheckBox::clicked, this, [](bool checked) {
+        ConfigHandler().setScreenshotEnabled(checked);
+    });
+    layout->addWidget(m_screenshotEnabled);
+
+    m_clipboardModule =
+      new QCheckBox(tr("Clipboard history"), group);
+    m_clipboardModule->setToolTip(
+      tr("Records clipboard text and images in the background, independent "
+         "of the rack; persisted across restarts until cleared"));
+    connect(m_clipboardModule, &QCheckBox::clicked, this, [](bool checked) {
+        ConfigHandler().setRackClipboardHistory(checked);
+    });
+    layout->addWidget(m_clipboardModule);
+
+    m_rackModule = new QCheckBox(tr("Screenshot rack panel"), group);
+    m_rackModule->setToolTip(
+      tr("Shows the clothesline rack at the top screen edge"));
+    connect(m_rackModule, &QCheckBox::clicked, this, [](bool checked) {
+        ConfigHandler().setRackEnabled(checked);
+    });
+    layout->addWidget(m_rackModule);
+#endif
+}
+
 void GeneralConf::initRackSettings()
 {
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     beginGroup(tr("Rack"));
     auto* layout = m_groupLayout;
     QWidget* group = m_groupLayout->parentWidget();
-
-    m_rackEnabled =
-      new QCheckBox(tr("Show screenshot rack at the screen edge"), group);
-    m_rackEnabled->setToolTip(
-      tr("Screenshots are hung on a clothesline at the top screen edge"));
-    connect(m_rackEnabled, &QCheckBox::clicked, this, [](bool checked) {
-        ConfigHandler().setRackEnabled(checked);
-    });
-    layout->addWidget(m_rackEnabled);
 
     m_rackDisplayMode = new QComboBox(group);
     m_rackDisplayMode->addItem(tr("Expand on hover"), QStringLiteral("hover"));
@@ -757,16 +787,6 @@ void GeneralConf::initRackSettings()
     positionRow->addWidget(m_rackPosition, 1);
     layout->addLayout(positionRow);
 
-    m_rackClipboardHistory =
-      new QCheckBox(tr("Keep clipboard history in the rack"), group);
-    m_rackClipboardHistory->setToolTip(
-      tr("Persisted across restarts until cleared; skipped for passwords; "
-         "images can be re-copied"));
-    connect(
-      m_rackClipboardHistory, &QCheckBox::clicked, this, [](bool checked) {
-          ConfigHandler().setRackClipboardHistory(checked);
-      });
-    layout->addWidget(m_rackClipboardHistory);
 #endif
 }
 

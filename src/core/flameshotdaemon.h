@@ -67,6 +67,7 @@ private:
     void attachPin(const QPixmap& pixmap, QRect geometry);
     void attachRack(const QPixmap& pixmap);
     void attachRackService();
+    void updateRackService();
     void setRackEnabled(bool enabled);
     void applyRackCaptureActive(bool active);
     void attachScreenshotToClipboard(const QPixmap& pixmap);

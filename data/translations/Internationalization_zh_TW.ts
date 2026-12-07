@@ -1389,6 +1389,35 @@ Please solve them manually in the configuration file.</source>
         <translation>晾衣架</translation>
     </message>
     <message>
+        <source>Modules</source>
+        <translation>模組</translation>
+    </message>
+    <message>
+        <source>Screenshot capture and annotation</source>
+        <translation>截圖與標註</translation>
+    </message>
+    <message>
+        <source>Turning this off disables the tray capture entry, the launcher and every screenshot trigger</source>
+        <translation>關閉後系統匣截圖入口、啟動器和所有截圖觸發方式都會停用</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>剪貼簿歷史</translation>
+    </message>
+    <message>
+        <source>Records clipboard text and images in the background, independent of the rack; persisted across restarts until cleared</source>
+        <translation>在背景記錄剪貼簿文字和影像,獨立於晾衣架運作;保存在本機直到手動清空</translation>
+    </message>
+    <message>
+        <source>Screenshot rack panel</source>
+        <translation>截圖晾衣架面板</translation>
+    </message>
+    <message>
+        <source>Shows the clothesline rack at the top screen edge</source>
+        <translation>在螢幕頂部邊緣顯示晾衣繩面板</translation>
+    </message>
+
+    <message>
         <source>Show screenshot rack at the screen edge</source>
         <translation>在螢幕邊緣顯示截圖晾衣架</translation>
     </message>
