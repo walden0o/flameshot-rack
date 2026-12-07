@@ -68,7 +68,6 @@ private:
     void attachRack(const QPixmap& pixmap);
     void attachRackService();
     void updateRackService();
-    void setRackEnabled(bool enabled);
     void applyRackCaptureActive(bool active);
     void attachScreenshotToClipboard(const QPixmap& pixmap);
 

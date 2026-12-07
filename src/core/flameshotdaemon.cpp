@@ -417,45 +417,29 @@ void FlameshotDaemon::updateRackService()
     ConfigHandler config;
     const bool wantService =
       config.rackEnabled() || config.rackClipboardHistory();
-    if (wantService && rackPlatformSupported()) {
+    if (!wantService || !rackPlatformSupported()) {
         if (!m_rack) {
-            attachRackService();
-        }
-        m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
-        setRackEnabled(config.rackEnabled());
-        return;
-    }
-    setRackEnabled(false);
-    if (m_rack) {
-        m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
-    }
-}
-
-void FlameshotDaemon::setRackEnabled(bool enabled)
-{
-    if (enabled) {
-        if (!rackPlatformSupported()) {
             return;
         }
-        if (!m_rack) {
-            attachRackService();
-            return;
+        if (QWidget* host = m_rack->hostWidget()) {
+            m_widgets.removeOne(host);
         }
-        m_rack->setEnabled(true);
-        if (QWidget* host = m_rack->hostWidget();
-            host && !m_widgets.contains(host)) {
-            m_widgets.append(host);
-        }
+        m_rack->setEnabled(false);
+        m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
+        quitIfIdle();
         return;
     }
     if (!m_rack) {
-        return;
+        attachRackService();
     }
-    if (QWidget* host = m_rack->hostWidget()) {
-        m_widgets.removeOne(host);
+    // The service records clipboard history even when the rack window is
+    // hidden, so its host must keep the daemon alive in both cases.
+    if (QWidget* host = m_rack->hostWidget();
+        host && !m_widgets.contains(host)) {
+        m_widgets.append(host);
     }
-    m_rack->setEnabled(false);
-    quitIfIdle();
+    m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
+    m_rack->setEnabled(config.rackEnabled());
 }
 
 void FlameshotDaemon::setRackCaptureActive(bool active)
