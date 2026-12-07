@@ -3,7 +3,9 @@
 
 #include "switchrow.h"
 
+#include <QEnterEvent>
 #include <QPainter>
+#include <QStyleOptionFocusRect>
 
 namespace {
 constexpr int ROW_HEIGHT = 36;
@@ -23,6 +25,30 @@ QSize SwitchRow::sizeHint() const
     return { 200, ROW_HEIGHT };
 }
 
+void SwitchRow::enterEvent(QEnterEvent* event)
+{
+    update();
+    QCheckBox::enterEvent(event);
+}
+
+void SwitchRow::leaveEvent(QEvent* event)
+{
+    update();
+    QCheckBox::leaveEvent(event);
+}
+
+void SwitchRow::focusInEvent(QFocusEvent* event)
+{
+    update();
+    QCheckBox::focusInEvent(event);
+}
+
+void SwitchRow::focusOutEvent(QFocusEvent* event)
+{
+    update();
+    QCheckBox::focusOutEvent(event);
+}
+
 void SwitchRow::paintEvent(QPaintEvent*)
 {
     QPainter p(this);
@@ -30,9 +56,9 @@ void SwitchRow::paintEvent(QPaintEvent*)
 
     const QRect r = rect();
 
-    if (underMouse() && isEnabled()) {
+    if ((underMouse() || hasFocus()) && isEnabled()) {
         p.setPen(Qt::NoPen);
-        p.setBrush(QColor("#F0EFEE"));
+        p.setBrush(QColor(underMouse() ? "#F0EFEE" : "#F6F5F4"));
         p.drawRoundedRect(r.adjusted(2, 1, -2, -1), 6, 6);
     }
 
