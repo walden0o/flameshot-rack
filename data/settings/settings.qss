@@ -152,14 +152,14 @@ QGroupBox::title {
 QComboBox, QLineEdit, QSpinBox {
     min-height: 28px;
     padding: 0 8px;
-    background: #FFFFFF;
-    border: 1px solid #DCDAD7;
+    background: #F6F5F4;
+    border: 1px solid transparent;
     border-radius: 8px;
     color: #2C2C2C;
     selection-background-color: #3584E4;
 }
 QComboBox:hover, QLineEdit:hover, QSpinBox:hover {
-    border-color: #B8B6B3;
+    border-color: #DCDAD7;
 }
 QAbstractSpinBox {
     padding-right: 20px;
@@ -225,4 +225,10 @@ QPushButton {
 }
 QPushButton:hover {
     background: #F6F5F4;
+}
+
+/* checkbox rows: comfortable line height in dense option lists */
+QCheckBox {
+    min-height: 26px;
+    spacing: 8px;
 }
