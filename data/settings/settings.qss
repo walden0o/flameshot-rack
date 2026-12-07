@@ -6,6 +6,12 @@ QWidget#SettingsWindow {
     color: #2C2C2C;
 }
 
+/* The window is light-themed by design; keep text readable even when the
+   system palette is dark. */
+QWidget#SettingsWindow QWidget {
+    color: #2C2C2C;
+}
+
 /* ---------- Sidebar ---------- */
 QListWidget#navList {
     background: #F6F5F4;

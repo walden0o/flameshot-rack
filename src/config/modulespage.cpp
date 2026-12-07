@@ -135,6 +135,8 @@ QWidget* ModulesPage::createModuleCard(const QString& iconPath,
 
     auto* toggle = new QCheckBox(card);
     toggle->setObjectName(QStringLiteral("moduleSwitch"));
+    toggle->setAccessibleName(title);
+    toggle->setAccessibleDescription(description);
     toggle->setChecked(checked);
     row->addWidget(toggle, 0, Qt::AlignRight | Qt::AlignVCenter);
 

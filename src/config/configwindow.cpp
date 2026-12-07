@@ -16,6 +16,7 @@
 #include <QApplication>
 #include <QFile>
 #include <QFileSystemWatcher>
+#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QKeyEvent>
@@ -33,6 +34,7 @@ ConfigWindow::ConfigWindow(QWidget* parent)
   : QWidget(parent)
 {
     setAttribute(Qt::WA_DeleteOnClose);
+    setObjectName(QStringLiteral("SettingsWindow"));
     setWindowIcon(QIcon(GlobalValues::iconPath()));
     setWindowTitle(tr("Configuration"));
     resize(760, 640);
@@ -66,12 +68,15 @@ ConfigWindow::ConfigWindow(QWidget* parent)
     QString modifier =
       isDark ? PathInfo::whiteIconPath() : PathInfo::blackIconPath();
 
-    // modules (landing page)
-    m_modulesPage = new ModulesPage();
-    addPage(m_modulesPage,
-            QIcon(modifier + "config.svg"),
-            tr("Modules"),
-            m_modulesTab);
+    // modules (landing page) — the rack services it controls only run on
+    // X11; on other platforms the toggles would be dead switches.
+    if (QGuiApplication::platformName() == QLatin1String("xcb")) {
+        m_modulesPage = new ModulesPage();
+        addPage(m_modulesPage,
+                QIcon(modifier + "config.svg"),
+                tr("Modules"),
+                m_modulesTab);
+    }
 
     // general
     m_generalConfig = new GeneralConf();
@@ -120,10 +125,12 @@ ConfigWindow::ConfigWindow(QWidget* parent)
             &ConfigWindow::updateChildren,
             m_generalConfig,
             &GeneralConf::updateComponents);
-    connect(this,
-            &ConfigWindow::updateChildren,
-            m_modulesPage,
-            &ModulesPage::updateComponents);
+    if (m_modulesPage != nullptr) {
+        connect(this,
+                &ConfigWindow::updateChildren,
+                m_modulesPage,
+                &ModulesPage::updateComponents);
+    }
 }
 
 void ConfigWindow::addPage(QWidget* widget,

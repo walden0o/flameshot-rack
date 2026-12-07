@@ -43,7 +43,7 @@ private:
     VisualsEditor* m_visuals;
     QWidget* m_visualsTab;
 
-    ModulesPage* m_modulesPage;
+    ModulesPage* m_modulesPage = nullptr;
     QWidget* m_modulesTab;
 
     void addPage(QWidget* widget,

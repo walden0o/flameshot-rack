@@ -546,8 +546,6 @@ void GeneralConf::initSaveAfterCopy()
     QString path = ConfigHandler().savePath();
     m_savePath = new QLineEdit(path, this);
     m_savePath->setDisabled(true);
-    QString foreground = this->palette().windowText().color().name();
-    m_savePath->setStyleSheet(QStringLiteral("color: %1").arg(foreground));
     pathLayout->addWidget(m_savePath);
 
     m_changeSaveButton = new QPushButton(tr("Change..."), this);
@@ -608,10 +606,6 @@ void GeneralConf::initUploadHistoryMax()
 
     m_uploadHistoryMax = new QSpinBox(this);
     m_uploadHistoryMax->setMaximum(50);
-    QString foreground = this->palette().windowText().color().name();
-    m_uploadHistoryMax->setStyleSheet(
-      QStringLiteral("color: %1").arg(foreground));
-
     connect(m_uploadHistoryMax,
             static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
             this,
@@ -629,9 +623,6 @@ void GeneralConf::initUploadClientSecret()
     box->setLayout(vboxLayout);
 
     m_uploadClientKey = new QLineEdit(this);
-    QString foreground = this->palette().windowText().color().name();
-    m_uploadClientKey->setStyleSheet(
-      QStringLiteral("color: %1").arg(foreground));
     m_uploadClientKey->setText(ConfigHandler().uploadClientSecret());
     connect(m_uploadClientKey,
             &QLineEdit::editingFinished,
@@ -662,8 +653,6 @@ void GeneralConf::initUndoLimit()
     m_undoLimit = new QSpinBox(this);
     m_undoLimit->setMinimum(1);
     m_undoLimit->setMaximum(999);
-    QString foreground = this->palette().windowText().color().name();
-    m_undoLimit->setStyleSheet(QStringLiteral("color: %1").arg(foreground));
 
     connect(m_undoLimit,
             static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
