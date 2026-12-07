@@ -3613,4 +3613,43 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
         <translation>没有匹配的截图</translation>
     </message>
 </context>
+<context>
+    <name>ModulesPage</name>
+    <message>
+        <source>Clipboard History</source>
+        <translation>剪贴板历史</translation>
+    </message>
+    <message>
+        <source>Clothesline panel at the top screen edge holding recent cards.</source>
+        <translation>屏幕顶部边缘的晾衣绳面板，用于临时挂放最近的卡片。</translation>
+    </message>
+    <message>
+        <source>Core capture overlay, tools and tray trigger.</source>
+        <translation>核心截图界面、标注工具和托盘触发入口。</translation>
+    </message>
+    <message>
+        <source>Disabled modules stop their background services and free the tray slot.</source>
+        <translation>关闭的模块会停止其后台服务。</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>模块</translation>
+    </message>
+    <message>
+        <source>Records text and images in the background, independent of the rack; persisted across restarts until cleared.</source>
+        <translation>在后台记录文本和图像，独立于晾衣架；持久化保存直到清除。</translation>
+    </message>
+    <message>
+        <source>Screenshot &amp; Annotation</source>
+        <translation>截图与标注</translation>
+    </message>
+    <message>
+        <source>Screenshot Rack</source>
+        <translation>截图晾衣架</translation>
+    </message>
+</context>
 </TS>

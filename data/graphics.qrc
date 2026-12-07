@@ -101,5 +101,13 @@
         <file>img/material/black/image.svg</file>
         <file>img/material/white/apps.svg</file>
         <file>img/material/white/image.svg</file>
+        <file>img/settings/switch_off.svg</file>
+        <file>img/settings/switch_on.svg</file>
+        <file>img/settings/check_white.svg</file>
+        <file>img/settings/chevron_down.svg</file>
+        <file>img/settings/module_capture.svg</file>
+        <file>img/settings/module_clipboard.svg</file>
+        <file>img/settings/module_rack.svg</file>
+        <file>settings/settings.qss</file>
     </qresource>
 </RCC>
