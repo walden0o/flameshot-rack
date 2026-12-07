@@ -737,8 +737,7 @@ void GeneralConf::initModuleSettings()
     });
     layout->addWidget(m_screenshotEnabled);
 
-    m_clipboardModule =
-      new QCheckBox(tr("Clipboard history"), group);
+    m_clipboardModule = new QCheckBox(tr("Clipboard history"), group);
     m_clipboardModule->setToolTip(
       tr("Records clipboard text and images in the background, independent "
          "of the rack; persisted across restarts until cleared"));
