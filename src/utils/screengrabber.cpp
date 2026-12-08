@@ -255,15 +255,10 @@ QPixmap ScreenGrabber::selectMonitorAndCrop(const QPixmap& fullScreenshot,
     }
 
     // Capture Active Monitor: auto-select monitor under cursor
-    if (ConfigHandler().captureActiveMonitor()) {
-        if (m_info.waylandDetected()) {
-            AbstractLogger::error()
-              << tr("Capture Active Monitor is not supported on Wayland due to "
-                    "Wayland security model.");
-            ok = false;
-            return QPixmap();
-        }
-
+    // (default on). On Wayland the cursor position cannot be trusted, so
+    // fall through to the manual selection dialog instead of failing.
+    if (ConfigHandler().captureActiveMonitor() &&
+        !m_info.waylandDetected()) {
         QGuiAppCurrentScreen screenFinder;
         QScreen* cursorScreen = screenFinder.currentScreen();
         int monitorIndex = screens.indexOf(cursorScreen);

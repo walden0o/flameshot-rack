@@ -1023,7 +1023,9 @@ void GeneralConf::initCaptureActiveMonitor()
     m_captureActiveMonitor->setToolTip(
       tr("Automatically capture the monitor where the cursor is located "
          "instead of showing the monitor selection dialog. "
-         "This feature is not supported on macOS and Wayland."));
+         "Turn this off to always show the selection dialog. "
+         "On Wayland, where the cursor position cannot be tracked, the "
+         "selection dialog is shown regardless of this setting."));
     addSetting(m_captureActiveMonitor);
 
     connect(m_captureActiveMonitor,
