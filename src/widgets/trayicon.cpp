@@ -90,7 +90,11 @@ TrayIcon::TrayIcon(QObject* parent)
     connect(ConfigHandler::getInstance(),
             &ConfigHandler::fileChanged,
             this,
-            [this]() { updateCaptureActionShortcut(); });
+            [this]() {
+                updateCaptureActionShortcut();
+                updateModuleVisibility();
+            });
+    updateModuleVisibility();
 }
 
 TrayIcon::~TrayIcon()
@@ -108,6 +112,40 @@ QAction* TrayIcon::appUpdates()
 void TrayIcon::initMenu()
 {
     m_menu = new QMenu();
+
+    // Match the settings-window design tokens: white card, rounded corners,
+    // blue-accent hover.
+    const QString menuStyle = QStringLiteral("QMenu {"
+                                             "  background: #FFFFFF;"
+                                             "  border: 1px solid #DCDAD7;"
+                                             "  border-radius: 10px;"
+                                             "  padding: 6px;"
+                                             "}"
+                                             "QMenu::item {"
+                                             "  padding: 6px 24px 6px 12px;"
+                                             "  border-radius: 6px;"
+                                             "  color: #2C2C2C;"
+                                             "}"
+                                             "QMenu::item:selected {"
+                                             "  background: #EBF3FD;"
+                                             "  color: #1B1B1B;"
+                                             "}"
+                                             "QMenu::item:disabled {"
+                                             "  color: #9B9B9B;"
+                                             "}"
+                                             "QMenu::separator {"
+                                             "  height: 1px;"
+                                             "  background: #F0EFEE;"
+                                             "  margin: 6px 10px;"
+                                             "}"
+                                             "QMenu::icon {"
+                                             "  padding-left: 6px;"
+                                             "}"
+                                             "QMenu::indicator {"
+                                             "  width: 16px;"
+                                             "  height: 16px;"
+                                             "}");
+    m_menu->setStyleSheet(menuStyle);
 
     m_captureAction = new QAction(tr("&Take Screenshot"), this);
 
@@ -219,6 +257,15 @@ void TrayIcon::initMenu()
     m_menu->addAction(quitAction);
 }
 
+// Screenshot capture and the launcher belong to the screenshot module;
+// hide their entries when the user turns that module off.
+void TrayIcon::updateModuleVisibility()
+{
+    const bool screenshots = ConfigHandler().screenshotEnabled();
+    m_captureAction->setVisible(screenshots);
+    m_launcherAction->setVisible(screenshots);
+}
+
 void TrayIcon::updateCaptureActionShortcut()
 {
 #if defined(Q_OS_MACOS)
@@ -294,7 +341,10 @@ void TrayIcon::startGuiCapture()
 {
     auto* widget = Flameshot::instance()->gui();
 #if !defined(DISABLE_UPDATE_CHECKER)
-    FlameshotDaemon::instance()->showUpdateNotificationIfAvailable(widget);
+    // gui() returns no widget when the screenshot module is turned off.
+    if (widget != nullptr) {
+        FlameshotDaemon::instance()->showUpdateNotificationIfAvailable(widget);
+    }
 #endif
 }
 

@@ -128,12 +128,10 @@ FlameshotDaemon::FlameshotDaemon()
                 ConfigHandler config;
                 enableTrayIcon(!config.disabledTrayIcon());
                 m_persist = !config.autoCloseIdleDaemon();
-                setRackEnabled(config.rackEnabled());
+                updateRackService();
                 if (m_rack && m_rack->window()) {
                     m_rack->window()->setDisplayMode(config.rackDisplayMode());
                     m_rack->window()->setPosition(config.rackPosition());
-                    m_rack->setClipboardHistoryEnabled(
-                      config.rackClipboardHistory());
                 }
             });
 
@@ -151,7 +149,7 @@ void FlameshotDaemon::start()
         // Tray icon needs FlameshotDaemon::instance() to be non-null
         m_instance->initTrayIcon();
         qApp->setQuitOnLastWindowClosed(false);
-        m_instance->setRackEnabled(ConfigHandler().rackEnabled());
+        m_instance->updateRackService();
     }
 }
 
@@ -411,31 +409,37 @@ void FlameshotDaemon::attachRack(const QPixmap& pixmap)
     m_rack->addScreenshot(pixmap.toImage());
 }
 
-void FlameshotDaemon::setRackEnabled(bool enabled)
+// The rack service hosts both the rack window and clipboard history
+// recording; it must run when either feature is on, even if the rack
+// window itself is disabled.
+void FlameshotDaemon::updateRackService()
 {
-    if (enabled) {
-        if (!rackPlatformSupported()) {
-            return;
-        }
+    ConfigHandler config;
+    const bool wantService =
+      config.rackEnabled() || config.rackClipboardHistory();
+    if (!wantService || !rackPlatformSupported()) {
         if (!m_rack) {
-            attachRackService();
             return;
         }
-        m_rack->setEnabled(true);
-        if (QWidget* host = m_rack->hostWidget();
-            host && !m_widgets.contains(host)) {
-            m_widgets.append(host);
+        if (QWidget* host = m_rack->hostWidget()) {
+            m_widgets.removeOne(host);
         }
+        m_rack->setEnabled(false);
+        m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
+        quitIfIdle();
         return;
     }
     if (!m_rack) {
-        return;
+        attachRackService();
     }
-    if (QWidget* host = m_rack->hostWidget()) {
-        m_widgets.removeOne(host);
+    // The service records clipboard history even when the rack window is
+    // hidden, so its host must keep the daemon alive in both cases.
+    if (QWidget* host = m_rack->hostWidget();
+        host && !m_widgets.contains(host)) {
+        m_widgets.append(host);
     }
-    m_rack->setEnabled(false);
-    quitIfIdle();
+    m_rack->setClipboardHistoryEnabled(config.rackClipboardHistory());
+    m_rack->setEnabled(config.rackEnabled());
 }
 
 void FlameshotDaemon::setRackCaptureActive(bool active)

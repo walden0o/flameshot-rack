@@ -8,6 +8,7 @@
 
 class QVBoxLayout;
 class QCheckBox;
+class QFrame;
 class QPushButton;
 class QLabel;
 class QLineEdit;
@@ -93,6 +94,7 @@ private:
     void addSettingLayout(QLayout* layout);
     void initSaveAfterCopy();
     void initScrollArea();
+    QFrame* createCard(const QString& title);
     void initShowDesktopNotification();
     void initShowAbortNotification();
     void initShowHelp();
@@ -158,8 +160,6 @@ private:
     QCheckBox* m_screenshotPathFixedCheck;
     QCheckBox* m_historyConfirmationToDelete;
     QCheckBox* m_useJpgForClipboard;
-    QCheckBox* m_rackEnabled;
-    QCheckBox* m_rackClipboardHistory;
     QComboBox* m_rackDisplayMode;
     QComboBox* m_rackPosition;
     QSpinBox* m_uploadHistoryMax;

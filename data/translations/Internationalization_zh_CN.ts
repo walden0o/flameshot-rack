@@ -1470,13 +1470,34 @@ Please solve them manually in the configuration file.</source>
         <translation>晾衣架</translation>
     </message>
     <message>
-        <source>Show screenshot rack at the screen edge</source>
-        <translation>在屏幕边缘显示截图晾衣架</translation>
+        <source>Modules</source>
+        <translation>模块</translation>
     </message>
     <message>
-        <source>Screenshots are hung on a clothesline at the top screen edge</source>
-        <translation>截图会挂在屏幕顶部边缘的晾衣绳上</translation>
+        <source>Screenshot capture and annotation</source>
+        <translation>截图与标注</translation>
     </message>
+    <message>
+        <source>Turning this off disables the tray capture entry, the launcher and every screenshot trigger</source>
+        <translation>关闭后托盘截图入口、启动器和所有截图触发方式都会停用</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>剪贴板历史</translation>
+    </message>
+    <message>
+        <source>Records clipboard text and images in the background, independent of the rack; persisted across restarts until cleared</source>
+        <translation>在后台记录剪贴板文本和图像,独立于晾衣架运行;保存在本地直到手动清空</translation>
+    </message>
+    <message>
+        <source>Screenshot rack panel</source>
+        <translation>截图晾衣架面板</translation>
+    </message>
+    <message>
+        <source>Shows the clothesline rack at the top screen edge</source>
+        <translation>在屏幕顶部边缘显示晾衣绳面板</translation>
+    </message>
+
     <message>
         <source>Expand on hover</source>
         <translation>悬停展开</translation>
@@ -1484,10 +1505,6 @@ Please solve them manually in the configuration file.</source>
     <message>
         <source>Always expanded</source>
         <translation>始终展开</translation>
-    </message>
-    <message>
-        <source>Keep clipboard history in the rack</source>
-        <translation>在晾衣架中保留剪贴板历史</translation>
     </message>
     <message>
         <source>Persisted across restarts until cleared; skipped for passwords; images can be re-copied</source>
@@ -3594,6 +3611,45 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <source>No matching screenshots</source>
         <translation>没有匹配的截图</translation>
+    </message>
+</context>
+<context>
+    <name>ModulesPage</name>
+    <message>
+        <source>Clipboard History</source>
+        <translation>剪贴板历史</translation>
+    </message>
+    <message>
+        <source>Clothesline panel at the top screen edge holding recent cards.</source>
+        <translation>屏幕顶部边缘的晾衣绳面板，用于临时挂放最近的卡片。</translation>
+    </message>
+    <message>
+        <source>Core capture overlay, tools and tray trigger.</source>
+        <translation>核心截图界面、标注工具和托盘触发入口。</translation>
+    </message>
+    <message>
+        <source>Disabled modules stop their background services and free the tray slot.</source>
+        <translation>关闭的模块会停止其后台服务。</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>模块</translation>
+    </message>
+    <message>
+        <source>Records text and images in the background, independent of the rack; persisted across restarts until cleared.</source>
+        <translation>在后台记录文本和图像，独立于晾衣架；持久化保存直到清除。</translation>
+    </message>
+    <message>
+        <source>Screenshot &amp; Annotation</source>
+        <translation>截图与标注</translation>
+    </message>
+    <message>
+        <source>Screenshot Rack</source>
+        <translation>截图晾衣架</translation>
     </message>
 </context>
 </TS>

@@ -11,6 +11,9 @@ target_sources(
           extendedslider.cpp
           filenameeditor.cpp
           generalconf.cpp
+          modulespage.cpp
+          pillswitch.cpp
+          switchrow.cpp
           setshortcutwidget.cpp
           shortcutswidget.cpp
           strftimechooserwidget.cpp

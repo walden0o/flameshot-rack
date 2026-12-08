@@ -1389,6 +1389,35 @@ Please solve them manually in the configuration file.</source>
         <translation>晾衣架</translation>
     </message>
     <message>
+        <source>Modules</source>
+        <translation>模組</translation>
+    </message>
+    <message>
+        <source>Screenshot capture and annotation</source>
+        <translation>截圖與標註</translation>
+    </message>
+    <message>
+        <source>Turning this off disables the tray capture entry, the launcher and every screenshot trigger</source>
+        <translation>關閉後系統匣截圖入口、啟動器和所有截圖觸發方式都會停用</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>剪貼簿歷史</translation>
+    </message>
+    <message>
+        <source>Records clipboard text and images in the background, independent of the rack; persisted across restarts until cleared</source>
+        <translation>在背景記錄剪貼簿文字和影像,獨立於晾衣架運作;保存在本機直到手動清空</translation>
+    </message>
+    <message>
+        <source>Screenshot rack panel</source>
+        <translation>截圖晾衣架面板</translation>
+    </message>
+    <message>
+        <source>Shows the clothesline rack at the top screen edge</source>
+        <translation>在螢幕頂部邊緣顯示晾衣繩面板</translation>
+    </message>
+
+    <message>
         <source>Show screenshot rack at the screen edge</source>
         <translation>在螢幕邊緣顯示截圖晾衣架</translation>
     </message>
@@ -3489,6 +3518,45 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <source>No matching screenshots</source>
         <translation>沒有符合的截圖</translation>
+    </message>
+</context>
+<context>
+    <name>ModulesPage</name>
+    <message>
+        <source>Clipboard History</source>
+        <translation>剪貼簿歷史</translation>
+    </message>
+    <message>
+        <source>Clothesline panel at the top screen edge holding recent cards.</source>
+        <translation>螢幕頂部邊緣的晾衣繩面板，用於暫時掛放最近的卡片。</translation>
+    </message>
+    <message>
+        <source>Core capture overlay, tools and tray trigger.</source>
+        <translation>核心截圖介面、標註工具和系統匣觸發入口。</translation>
+    </message>
+    <message>
+        <source>Disabled modules stop their background services and free the tray slot.</source>
+        <translation>關閉的模組會停止其背景服務。</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>模組</translation>
+    </message>
+    <message>
+        <source>Records text and images in the background, independent of the rack; persisted across restarts until cleared.</source>
+        <translation>在背景記錄文字和影像，獨立於晾衣架；持續保存直到清除。</translation>
+    </message>
+    <message>
+        <source>Screenshot &amp; Annotation</source>
+        <translation>截圖與標註</translation>
+    </message>
+    <message>
+        <source>Screenshot Rack</source>
+        <translation>截圖晾衣架</translation>
     </message>
 </context>
 </TS>

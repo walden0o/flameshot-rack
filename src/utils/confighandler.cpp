@@ -94,6 +94,7 @@ static QMap<class QString, QSharedPointer<ValueHandler>>
     OPTION("copyPathAfterSave"           ,Bool               ( false         )),
     OPTION("antialiasingPinZoom"         ,Bool               ( true          )),
     OPTION("useJpgForClipboard"          ,Bool               ( false         )),
+    OPTION("screenshotEnabled"           ,Bool               ( true          )),
     OPTION("rackEnabled"                 ,Bool               ( true          )),
     OPTION("rackDisplayMode"             ,String             ( "hover"       )),
     OPTION("rackPosition"                ,String             ( "right"       )),

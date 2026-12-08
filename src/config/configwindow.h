@@ -3,14 +3,17 @@
 
 #pragma once
 
-#include <QTabWidget>
+#include <QWidget>
 
 class FileNameEditor;
 class ShortcutsWidget;
 class GeneralConf;
+class ModulesPage;
 class QFileSystemWatcher;
 class VisualsEditor;
-class QWidget;
+class QListWidget;
+class QStackedWidget;
+class QIcon;
 
 class ConfigWindow : public QWidget
 {
@@ -25,7 +28,8 @@ protected:
     void keyPressEvent(QKeyEvent*);
 
 private:
-    QTabWidget* m_tabWidget;
+    QListWidget* m_navList;
+    QStackedWidget* m_stack;
 
     FileNameEditor* m_filenameEditor;
     QWidget* m_filenameEditorTab;
@@ -39,5 +43,12 @@ private:
     VisualsEditor* m_visuals;
     QWidget* m_visualsTab;
 
+    ModulesPage* m_modulesPage = nullptr;
+    QWidget* m_modulesTab;
+
+    void addPage(QWidget* widget,
+                 const QIcon& icon,
+                 const QString& title,
+                 QWidget*& tabOut);
     void initErrorIndicator(QWidget* tab, QWidget* widget);
 };
