@@ -42,8 +42,8 @@ void GlobalShortcutFilter::reloadConfiguration()
 void GlobalShortcutFilter::registerHotkeys()
 {
     if (!m_captureRegistered) {
-        m_captureRegistered = RegisterHotKey(
-          nullptr, CaptureHotkeyId, MOD_NOREPEAT, VK_SNAPSHOT);
+        m_captureRegistered =
+          RegisterHotKey(nullptr, CaptureHotkeyId, MOD_NOREPEAT, VK_SNAPSHOT);
         if (!m_captureRegistered) {
             AbstractLogger::warning()
               << QObject::tr("Failed to register the Print Screen hotkey: "
@@ -53,11 +53,8 @@ void GlobalShortcutFilter::registerHotkeys()
 
 #ifdef ENABLE_IMGUR
     if (!m_historyRegistered) {
-        m_historyRegistered =
-          RegisterHotKey(nullptr,
-                         HistoryHotkeyId,
-                         MOD_SHIFT | MOD_NOREPEAT,
-                         VK_SNAPSHOT);
+        m_historyRegistered = RegisterHotKey(
+          nullptr, HistoryHotkeyId, MOD_SHIFT | MOD_NOREPEAT, VK_SNAPSHOT);
         if (!m_historyRegistered) {
             AbstractLogger::warning()
               << QObject::tr("Failed to register the screenshot history "

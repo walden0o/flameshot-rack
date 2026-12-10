@@ -117,39 +117,35 @@ Flameshot::Flameshot()
 #if (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
     // Set global shortcuts for MacOS or Windows. On Windows the registration
     // is module-aware: it is released while the screenshot module is off.
-    m_HotkeyScreenshotCapture = new QHotkey(
-      QKeySequence(ConfigHandler().shortcut("TAKE_SCREENSHOT")),
+    m_HotkeyScreenshotCapture =
+      new QHotkey(QKeySequence(ConfigHandler().shortcut("TAKE_SCREENSHOT")),
 #if defined(Q_OS_WIN)
-      ConfigHandler().screenshotEnabled(),
+                  ConfigHandler().screenshotEnabled(),
 #else
-      true,
+                  true,
 #endif
-      this);
+                  this);
     QObject::connect(m_HotkeyScreenshotCapture,
                      &QHotkey::activated,
                      qApp,
                      [this]() { gui(); });
 #endif
 #if defined(Q_OS_WIN)
-    QObject::connect(ConfigHandler::getInstance(),
-                     &ConfigHandler::fileChanged,
-                     this,
-                     [this] {
-                         const bool enabled =
-                           ConfigHandler().screenshotEnabled();
-                         if (!enabled) {
-                             m_HotkeyScreenshotCapture->setRegistered(false);
-                             return;
-                         }
-                         const QKeySequence sequence(
-                           ConfigHandler().shortcut("TAKE_SCREENSHOT"));
-                         if (m_HotkeyScreenshotCapture->shortcut() != sequence) {
-                             m_HotkeyScreenshotCapture->setShortcut(sequence,
-                                                                    true);
-                         } else {
-                             m_HotkeyScreenshotCapture->setRegistered(true);
-                         }
-                     });
+    QObject::connect(
+      ConfigHandler::getInstance(), &ConfigHandler::fileChanged, this, [this] {
+          const bool enabled = ConfigHandler().screenshotEnabled();
+          if (!enabled) {
+              m_HotkeyScreenshotCapture->setRegistered(false);
+              return;
+          }
+          const QKeySequence sequence(
+            ConfigHandler().shortcut("TAKE_SCREENSHOT"));
+          if (m_HotkeyScreenshotCapture->shortcut() != sequence) {
+              m_HotkeyScreenshotCapture->setShortcut(sequence, true);
+          } else {
+              m_HotkeyScreenshotCapture->setRegistered(true);
+          }
+      });
 #endif
 #if (defined(Q_OS_MACOS) && ENABLE_IMGUR)
     m_HotkeyScreenshotHistory = new QHotkey(
