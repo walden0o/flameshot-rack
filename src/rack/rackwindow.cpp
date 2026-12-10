@@ -146,6 +146,31 @@ public:
 };
 } // namespace
 
+// Transparent overlay raised above the card list so the clothesline rope is
+// never overpainted by the list viewport. Mouse-transparent: it only paints.
+class RopeOverlay : public QWidget
+{
+public:
+    explicit RopeOverlay(RackWindow* rack)
+      : QWidget(rack)
+      , m_rack(rack)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_TranslucentBackground);
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        m_rack->paintRope(painter);
+    }
+
+private:
+    RackWindow* m_rack;
+};
+
 RackWindow::RackWindow(RackContentModel& model,
                        RackContentModel& clipboardModel)
   : QWidget(nullptr,
@@ -319,6 +344,10 @@ void RackWindow::setView(View view)
     }
     m_screenshotsTab->setChecked(view == View::Screenshots);
     m_clipboardTab->setChecked(view == View::Clipboard);
+    m_ropeOverlay = new RopeOverlay(this);
+    m_ropeOverlay->setGeometry(rect());
+    m_ropeOverlay->raise();
+    m_ropeOverlay->show();
     retranslateUi();
 }
 
@@ -799,6 +828,15 @@ void RackWindow::retranslateUi()
     refresh();
 }
 
+void RackWindow::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    if (m_ropeOverlay) {
+        m_ropeOverlay->setGeometry(rect());
+        m_ropeOverlay->raise();
+    }
+}
+
 void RackWindow::paintEvent(QPaintEvent*)
 {
     QPainter painter(this);
@@ -813,31 +851,50 @@ void RackWindow::paintEvent(QPaintEvent*)
     painter.setPen(palette().color(QPalette::Mid));
     painter.setBrush(bodyGrad);
     painter.drawRoundedRect(bodyRect, 18, 18);
-    if (m_expanded && m_view == View::Screenshots && m_list->count() > 0) {
-        // The clothesline: one rope anchored across the cards row. Delegates
-        // drop a string and pin from each card up to this line.
-        const QRect itemRect = m_list->visualItemRect(m_list->item(0));
-        const qreal top =
-          m_list->viewport()->mapTo(this, QPoint(0, itemRect.top())).y() +
-          RackRopeOffset;
-        const qreal left = m_body->geometry().left() + 14;
-        const qreal right = m_body->geometry().right() - 14;
-        // Gentle sag makes the rope read as a rope, not a divider.
-        painter.setPen(QPen(palette().color(QPalette::Dark), 1.4));
-        painter.setBrush(Qt::NoBrush);
-        QPainterPath rope;
-        rope.moveTo(QPointF(left, top));
-        rope.quadTo(QPointF((left + right) / 2.0, top + 9),
-                    QPointF(right, top));
-        painter.drawPath(rope);
-        painter.setPen(Qt::NoPen);
-        painter.setBrush(palette().color(QPalette::Dark));
-        painter.drawEllipse(QPointF(left, top), 2.6, 2.6);
-        painter.drawEllipse(QPointF(right, top), 2.6, 2.6);
-    }
+
     painter.setPen(Qt::NoPen);
     painter.setBrush(palette().color(QPalette::Text));
     painter.drawRoundedRect(QRectF(width() / 2.0 - 20, 2, 40, 3), 1.5, 1.5);
+}
+
+// Painted on the RopeOverlay above the card list: one sagging rope anchored
+// across the cards row. Delegates drop a string and pin from each card up to
+// this line, so the rope must sit exactly at the delegates' anchor height.
+void RackWindow::paintRope(QPainter& painter)
+{
+    if (!m_expanded || m_view != View::Screenshots || m_list->count() == 0) {
+        return;
+    }
+    const QRect itemRect = m_list->visualItemRect(m_list->item(0));
+    const qreal top =
+      m_list->viewport()->mapTo(this, QPoint(0, itemRect.top())).y() +
+      RackRopeOffset;
+    const qreal left = m_body->geometry().left() + 14;
+    const qreal right = m_body->geometry().right() - 14;
+    QPainterPath rope;
+    rope.moveTo(QPointF(left, top));
+    rope.quadTo(QPointF((left + right) / 2.0, top + 12), QPointF(right, top));
+
+    // Soft shadow under the rope, then the rope itself: the contrast pair
+    // keeps the line visible on both light and dark card content.
+    QColor shadow = palette().color(QPalette::Shadow);
+    shadow.setAlpha(90);
+    painter.setPen(QPen(shadow, 3.2, Qt::SolidLine, Qt::RoundCap));
+    painter.setBrush(Qt::NoBrush);
+    QPainterPath ropeShadow;
+    ropeShadow.moveTo(QPointF(left, top + 1.2));
+    ropeShadow.quadTo(QPointF((left + right) / 2.0, top + 13.2),
+                      QPointF(right, top + 1.2));
+    painter.drawPath(ropeShadow);
+
+    painter.setPen(
+      QPen(palette().color(QPalette::Dark), 2.0, Qt::SolidLine, Qt::RoundCap));
+    painter.drawPath(rope);
+
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(palette().color(QPalette::Dark));
+    painter.drawEllipse(QPointF(left, top), 3.2, 3.2);
+    painter.drawEllipse(QPointF(right, top), 3.2, 3.2);
 }
 
 void RackWindow::changeEvent(QEvent* event)
