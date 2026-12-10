@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
 
 env:
-  PRODUCT: flameshot
+  PRODUCT: snaprack
   RELEASE: 1
   # dockerfiles, see https://github.com/flameshot-org/flameshot-dockerfiles
   # docker images, see https://quay.io/repository/flameshot-org/ci-building

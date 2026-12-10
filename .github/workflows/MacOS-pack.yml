@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 env:
-  PRODUCT: flameshot
+  PRODUCT: snaprack
   MACOSX_DEPLOYMENT_TARGET: "14.0"
 
 jobs:
@@ -90,8 +90,8 @@ jobs:
 
       - name: Configure
         run: |
-          rm -rf "${DIR_BUILD}/src/flameshot.dmg"
-          rm -rf "${DIR_BUILD}/src/flameshot.app"
+          rm -rf "${DIR_BUILD}/src/SnapRack.dmg"
+          rm -rf "${DIR_BUILD}/src/SnapRack.app"
 
           cmake \
             -GNinja \
@@ -112,7 +112,7 @@ jobs:
 
       - name: Inspect resulting executable
         run: |
-          otool -l "${DIR_BUILD}/src/flameshot.app/Contents/MacOS/flameshot" | \
+          otool -l "${DIR_BUILD}/src/SnapRack.app/Contents/MacOS/SnapRack" | \
             sed -n '/LC_BUILD_VERSION/,/cmd/p'
 
       - name: Build dmg package
@@ -124,5 +124,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PRODUCT }}-${{ env.VER_INFO }}-artifact-macos-${{ matrix.dist.arch }}
-          path: ${{ github.workspace }}/build/src/Flameshot-${{ env.VERSION }}.dmg
+          path: ${{ github.workspace }}/build/src/SnapRack-${{ env.VERSION }}.dmg
           overwrite: true
