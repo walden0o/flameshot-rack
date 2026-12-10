@@ -157,6 +157,13 @@ RackWindow::RackWindow(RackContentModel& model,
 {
     setObjectName(QStringLiteral("rack-window"));
     setAttribute(Qt::WA_TranslucentBackground);
+#ifdef Q_OS_MACOS
+    // Qt tool windows are panels that hide while the application is inactive
+    // and reappear as soon as any window activates it. The capture overlay
+    // activates the application, which would resurrect the rack in the middle
+    // of a capture even though it was explicitly hidden beforehand.
+    setAttribute(Qt::WA_MacAlwaysShowToolWindow);
+#endif
     setAttribute(Qt::WA_ShowWithoutActivating);
     setAttribute(Qt::WA_QuitOnClose, false);
     m_body = new QWidget(this);
@@ -360,6 +367,13 @@ void RackWindow::setPosition(const QString& position)
 // exists on screen while expanded. Always mode stays visible.
 void RackWindow::updateVisibility()
 {
+    // A capture in progress owns the screen: the rack must stay hidden no
+    // matter which state change re-evaluates visibility, or it ends up both
+    // on screen during the capture and inside the grabbed pixels.
+    if (!m_captureSources.isEmpty()) {
+        hide();
+        return;
+    }
     if (m_serviceEnabled &&
         (m_expanded || m_mode == QStringLiteral("always"))) {
         show();
@@ -378,6 +392,14 @@ void RackWindow::setCaptureActive(const QString& source, bool active)
     m_closeTimer.stop();
     if (!m_captureSources.isEmpty()) {
         m_animation.stop();
+#ifdef Q_OS_MACOS
+        // Window server transactions are ordered per client but the
+        // compositor applies them asynchronously, so a screen grab issued
+        // right after hide() can still catch the rack. Moving the window
+        // off screen first makes every intermediate frame harmless: while
+        // the removal is in flight the window is simply not on any display.
+        move(-10000, -10000);
+#endif
         hide();
     } else if (m_serviceEnabled) {
         m_expanded = m_mode == QStringLiteral("always");

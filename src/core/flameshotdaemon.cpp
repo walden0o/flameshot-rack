@@ -17,6 +17,12 @@
 #include <QIODevice>
 #include <QPixmap>
 #include <QRect>
+#include <QThread>
+
+#ifdef Q_OS_MACOS
+#  include <objc/message.h>
+#  include <objc/runtime.h>
+#endif
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include <QDBusConnection>
@@ -136,9 +142,41 @@ FlameshotDaemon::FlameshotDaemon()
 #endif
 }
 
+#ifdef Q_OS_MACOS
+// A background accessory application is a prime App Nap candidate, and once
+// napped its timers (the rack hover polling among them) stop firing. Opt out
+// for the lifetime of the process while still allowing idle system sleep.
+static void disableAppNap()
+{
+    static bool done = false;
+    if (done) {
+        return;
+    }
+    done = true;
+    id processInfo = reinterpret_cast<id (*)(Class, SEL)>(objc_msgSend)(
+      objc_getClass("NSProcessInfo"), sel_registerName("processInfo"));
+    if (!processInfo) {
+        return;
+    }
+    id reason = reinterpret_cast<id (*)(Class, SEL, const char*)>(
+      objc_msgSend)(objc_getClass("NSString"),
+                    sel_registerName("stringWithUTF8String:"),
+                    "Rack hover polling must keep running");
+    // NSActivityUserInitiatedAllowingIdleSystemSleep = 0x00FFFFFFULL
+    reinterpret_cast<id (*)(id, SEL, unsigned long long, id)>(objc_msgSend)(
+      processInfo,
+      sel_registerName("beginActivityWithOptions:reason:"),
+      0x00FFFFFFULL,
+      reason);
+}
+#endif
+
 void FlameshotDaemon::start()
 {
     if (!m_instance) {
+#ifdef Q_OS_MACOS
+        disableAppNap();
+#endif
         m_instance = new FlameshotDaemon();
         // Tray icon needs FlameshotDaemon::instance() to be non-null
         m_instance->initTrayIcon();
@@ -440,6 +478,16 @@ void FlameshotDaemon::setRackCaptureActive(bool active)
 {
     if (instance()) {
         instance()->applyRackCaptureActive(active);
+#ifdef Q_OS_MACOS
+        if (active) {
+            // QWidget::hide() only queues the window server transaction;
+            // the compositor still shows the rack for a frame or two, so a
+            // screen grab issued immediately afterwards would capture the
+            // rack pixels. Give the window server a beat before grabbing.
+            qApp->processEvents();
+            QThread::msleep(100);
+        }
+#endif
         return;
     }
 
