@@ -1,5 +1,6 @@
 #include "flameshotdaemon.h"
 #include "core/flameshot.h"
+#include "rack/rackplatform.h"
 #include "rack/rackservice.h"
 #include "rack/rackwindow.h"
 #include "tools/pin/pinwidget.h"
@@ -16,17 +17,6 @@
 #include <QIODevice>
 #include <QPixmap>
 #include <QRect>
-
-namespace {
-
-// The rack relies on global pointer polling and an always-on-top frameless
-// window, which only work on X11.
-bool rackPlatformSupported()
-{
-    return QGuiApplication::platformName() == QLatin1String("xcb");
-}
-
-} // namespace
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include <QDBusConnection>
@@ -180,7 +170,7 @@ void FlameshotDaemon::createPin(const QPixmap& capture, QRect geometry)
 
 void FlameshotDaemon::hangOnRack(const QPixmap& capture)
 {
-    if (!ConfigHandler().rackEnabled() || !rackPlatformSupported()) {
+    if (!ConfigHandler().rackEnabled() || !rackplatform::rackSupported()) {
         return;
     }
     if (instance()) {
@@ -400,7 +390,7 @@ void FlameshotDaemon::attachRackService()
 
 void FlameshotDaemon::attachRack(const QPixmap& pixmap)
 {
-    if (!rackPlatformSupported()) {
+    if (!rackplatform::rackSupported()) {
         return;
     }
     if (!m_rack) {
@@ -417,7 +407,7 @@ void FlameshotDaemon::updateRackService()
     ConfigHandler config;
     const bool wantService =
       config.rackEnabled() || config.rackClipboardHistory();
-    if (!wantService || !rackPlatformSupported()) {
+    if (!wantService || !rackplatform::rackSupported()) {
         if (!m_rack) {
             return;
         }
@@ -450,7 +440,7 @@ void FlameshotDaemon::setRackCaptureActive(bool active)
     }
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-    if (!ConfigHandler().rackEnabled() || !rackPlatformSupported()) {
+    if (!ConfigHandler().rackEnabled() || !rackplatform::rackSupported()) {
         return;
     }
     // No rack to hide unless the daemon is already running; a blocking
