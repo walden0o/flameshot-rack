@@ -13,12 +13,12 @@
 /**
  * @brief macOS global hotkey owner using Carbon RegisterEventHotKey.
  *
- * The Windows counterpart (GlobalShortcutFilter) registers fixed hotkeys once
- * and never releases them. On macOS the registration is module-aware: while
- * the screenshot module (screenshotEnabled config) is off, the hotkeys are
- * unregistered at the system level so other applications can use those key
- * combinations; they are registered again when the module is re-enabled.
- * Configuration changes are picked up through ConfigHandler::fileChanged.
+ * Like the Windows counterpart (GlobalShortcutFilter), the registration is
+ * module-aware: while the screenshot module (screenshotEnabled config) is off,
+ * the hotkeys are unregistered at the system level so other applications can
+ * use those key combinations; they are registered again when the module is
+ * re-enabled. Configuration changes are picked up through
+ * ConfigHandler::fileChanged.
  */
 class MacGlobalShortcutManager : public QObject
 {
