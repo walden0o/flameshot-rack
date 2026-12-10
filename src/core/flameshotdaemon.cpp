@@ -44,6 +44,10 @@
 #include "core/globalshortcutfilter.h"
 #endif
 
+#ifdef Q_OS_MACOS
+#include "core/globalshortcutmac.h"
+#endif
+
 namespace {
 /**
  * @brief Read a pin message written by FlameshotDaemon::createPin.
@@ -539,6 +543,11 @@ void FlameshotDaemon::initTrayIcon()
 #if defined(Q_OS_WIN)
     GlobalShortcutFilter* nativeFilter = new GlobalShortcutFilter(this);
     qApp->installNativeEventFilter(nativeFilter);
+#endif
+#if defined(Q_OS_MACOS)
+    // The manager owns its Carbon registrations and reacts to configuration
+    // changes by itself; the daemon only needs to keep it alive.
+    new MacGlobalShortcutManager(this);
 #endif
 }
 

@@ -128,6 +128,7 @@ public:
     CONFIG_GETTER_SETTER(rackDisplayMode, setRackDisplayMode, QString)
     CONFIG_GETTER_SETTER(rackPosition, setRackPosition, QString)
     CONFIG_GETTER_SETTER(rackClipboardHistory, setRackClipboardHistory, bool)
+    CONFIG_GETTER_SETTER(globalHotkey, setGlobalHotkey, QString)
 #if defined(Q_OS_MACOS)
     CONFIG_GETTER_SETTER(useNativeFullscreen, setUseNativeFullscreen, bool)
 #endif

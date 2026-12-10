@@ -13,6 +13,12 @@
 #include <QMimeData>
 #include <QSet>
 #include <QSettings>
+#include <QTimer>
+
+#ifdef Q_OS_MACOS
+#  include <objc/message.h>
+#  include <objc/runtime.h>
+#endif
 #include <QStandardPaths>
 
 RackService* RackService::m_instance = nullptr;
@@ -138,6 +144,22 @@ void wipeStorage(const QString& name)
     rackStorageDir(name).removeRecursively();
 }
 
+#ifdef Q_OS_MACOS
+long macPasteboardChangeCount()
+{
+    static id pasteboard = nullptr;
+    if (!pasteboard) {
+        pasteboard = reinterpret_cast<id (*)(Class, SEL)>(objc_msgSend)(
+          objc_getClass("NSPasteboard"), sel_registerName("generalPasteboard"));
+    }
+    if (!pasteboard) {
+        return 0;
+    }
+    return reinterpret_cast<long (*)(id, SEL)>(objc_msgSend)(
+      pasteboard, sel_registerName("changeCount"));
+}
+#endif
+
 } // namespace
 
 RackService::RackService(QObject* parent)
@@ -151,6 +173,27 @@ RackService::RackService(QObject* parent)
             &QClipboard::dataChanged,
             this,
             &RackService::onClipboardChanged);
+
+#ifdef Q_OS_MACOS
+    // Qt on macOS re-reads the system pasteboard mainly on application
+    // activation, which a background accessory app rarely receives, so
+    // QClipboard::dataChanged is unreliable here. Poll the NSPasteboard
+    // change count instead and forward changes manually.
+    auto* clipboardPoll = new QTimer(this);
+    clipboardPoll->setInterval(500);
+    connect(clipboardPoll, &QTimer::timeout, this, [this] {
+        const long count = macPasteboardChangeCount();
+        if (m_lastPasteboardChangeCount < 0) {
+            m_lastPasteboardChangeCount = count;
+            return;
+        }
+        if (count != m_lastPasteboardChangeCount) {
+            m_lastPasteboardChangeCount = count;
+            onClipboardChanged();
+        }
+    });
+    clipboardPoll->start();
+#endif
 }
 
 RackService* RackService::instance()

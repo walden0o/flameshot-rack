@@ -97,6 +97,7 @@ static QMap<class QString, QSharedPointer<ValueHandler>>
     OPTION("screenshotEnabled"           ,Bool               ( true          )),
     OPTION("rackEnabled"                 ,Bool               ( true          )),
     OPTION("rackDisplayMode"             ,String             ( "hover"       )),
+    OPTION("globalHotkey"                ,String             ( "Meta+Shift+S" )),
     OPTION("rackPosition"                ,String             ( "right"       )),
     OPTION("rackClipboardHistory"        ,Bool               ( false         )),
 #if defined(Q_OS_MACOS)
