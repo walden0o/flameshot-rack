@@ -16,8 +16,8 @@
 #include <QTimer>
 
 #ifdef Q_OS_MACOS
-#  include <objc/message.h>
-#  include <objc/runtime.h>
+#include <objc/message.h>
+#include <objc/runtime.h>
 #endif
 #include <QStandardPaths>
 
