@@ -2356,8 +2356,8 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
         <translation type="vanished">آداپتور ضبط صفحه نمایش جهانی wayland به Grim به عنوان کامپوننت ضبط صفحه wayland نیاز دارد. اگر کامپوننت ضبط صفحه نمایش وجود ندارد، لطفاً آن را نصب کنید!</translation>
     </message>
     <message>
-        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in flameshot.ini to activate the grim-based general wayland screenshot adapter</source>
-        <translation type="vanished">اگر تنظیم useGrimAdapter فعال نباشد، از پروتکل DBus استفاده خواهد شد. لازم به ذکر است که استفاده از پروتکل DBus در Wayland توصیه نمی‌شود. توصیه می‌شود تنظیم useGrimAdapter را در flameshot.ini فعال کنید تا آداپتور تصویر عمومی Wayland مبتنی بر grim فعال شود</translation>
+        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in snaprack.ini to activate the grim-based general wayland screenshot adapter</source>
+        <translation type="vanished">اگر تنظیم useGrimAdapter فعال نباشد، از پروتکل DBus استفاده خواهد شد. لازم به ذکر است که استفاده از پروتکل DBus در Wayland توصیه نمی‌شود. توصیه می‌شود تنظیم useGrimAdapter را در snaprack.ini فعال کنید تا آداپتور تصویر عمومی Wayland مبتنی بر grim فعال شود</translation>
     </message>
     <message>
         <source>grim&apos;s screenshot component is implemented based on wlroots, it may not be used in GNOME or similar desktop environments</source>

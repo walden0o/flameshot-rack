@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.snaprack.SnapRack
+Exec=${CMAKE_INSTALL_FULL_BINDIR}/snaprack

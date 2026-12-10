@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Flameshot
+Name=SnapRack
 Name[zh_CN]=火焰截图
 GenericName=Screenshot tool
 GenericName[zh_CN]=屏幕截图工具
@@ -38,7 +38,7 @@ Keywords[es]=flameshot;screenshot;capture;shutter;captura;
 Keywords[de]=flameshot;screenshot;Bildschirmfoto;Aufnahme;
 Keywords[pt_BR]=flameshot;screenshot;captura de tela;captura;shutter;
 Exec=@LAUNCHER_EXECUTABLE@
-Icon=org.flameshot.Flameshot
+Icon=org.snaprack.SnapRack
 Terminal=false
 Type=Application
 Categories=Graphics;
@@ -46,7 +46,7 @@ StartupNotify=false
 StartupWMClass=flameshot
 Actions=Configure;Capture;Launcher;
 X-DBUS-StartupType=Unique
-X-DBUS-ServiceName=org.flameshot.Flameshot
+X-DBUS-ServiceName=org.snaprack.SnapRack
 X-KDE-DBUS-Restricted-Interfaces=org.kde.kwin.Screenshot,org.kde.KWin.ScreenShot2
 
 [Desktop Action Configure]

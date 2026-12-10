@@ -667,14 +667,14 @@ QDir RackWindow::exportDirectory()
 
 void RackWindow::removeExportedFile(const QString& id)
 {
-    exportDirectory().remove(QStringLiteral("Flameshot-%1.png").arg(id));
+    exportDirectory().remove(QStringLiteral("SnapRack-%1.png").arg(id));
 }
 
 void RackWindow::purgeExportedFiles()
 {
     QDir directory = exportDirectory();
     const auto files =
-      directory.entryList({ QStringLiteral("Flameshot-*.png") }, QDir::Files);
+      directory.entryList({ QStringLiteral("SnapRack-*.png") }, QDir::Files);
     for (const QString& file : files) {
         directory.remove(file);
     }
@@ -688,7 +688,7 @@ QString RackWindow::exportEntry(const RackEntry& value)
         return {};
     }
     const QString path =
-      directory.filePath(QStringLiteral("Flameshot-%1.png").arg(value.id));
+      directory.filePath(QStringLiteral("SnapRack-%1.png").arg(value.id));
     if (!value.image.save(path, "PNG")) {
         m_hint->setText(tr("Could not prepare the image file"));
         return {};

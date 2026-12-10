@@ -30,14 +30,14 @@ bool verifyLaunchFile()
     QString path = QStandardPaths::locate(QStandardPaths::GenericConfigLocation,
                                           "autostart/",
                                           QStandardPaths::LocateDirectory) +
-                   "Flameshot.desktop";
+                   "SnapRack.desktop";
     bool res = QFile(path).exists();
 #elif defined(Q_OS_WIN)
     QSettings bootUpSettings(
       "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
       QSettings::NativeFormat);
     bool res =
-      bootUpSettings.value("Flameshot").toString() ==
+      bootUpSettings.value("SnapRack").toString() ==
       QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
 #endif
     return res;
@@ -232,10 +232,27 @@ ConfigHandler::ConfigHandler()
                qApp->organizationName(),
                qApp->applicationName())
 #else
-  : m_settings(qApp->applicationDirPath() + "/flameshot.ini",
+  : m_settings(qApp->applicationDirPath() + "/snaprack.ini",
                QSettings::IniFormat)
 #endif
 {
+#ifndef USE_PORTABLE_CONFIG
+    // One-time migration from the legacy flameshot branding: if no SnapRack
+    // config exists yet but a flameshot one does, carry it over so users
+    // keep their settings across the rename.
+    {
+        const QString legacyPath = QSettings(QSettings::IniFormat,
+                                             QSettings::UserScope,
+                                             QStringLiteral("flameshot"),
+                                             QStringLiteral("flameshot"))
+                                     .fileName();
+        const QString currentPath = m_settings.fileName();
+        if (!QFile::exists(currentPath) && QFile::exists(legacyPath)) {
+            QDir().mkpath(QFileInfo(currentPath).absolutePath());
+            QFile::copy(legacyPath, currentPath);
+        }
+    }
+#endif
     static bool firstInitialization = true;
     if (firstInitialization) {
         // check for error every time the file changes
@@ -303,13 +320,13 @@ void ConfigHandler::setStartupLaunch(const bool start)
                         << "-e"
                         << "tell application \"System Events\" to make login "
                            "item at end with properties {name: "
-                           "\"Flameshot\",path:\"/Applications/"
-                           "flameshot.app\", hidden:false}");
+                           "\"SnapRack\",path:\"/Applications/"
+                           "SnapRack.app\", hidden:false}");
     } else {
         process.start("osascript",
                       QStringList() << "-e"
                                     << "tell application \"System Events\" to "
-                                       "delete login item \"Flameshot\"");
+                                       "delete login item \"SnapRack\"");
     }
     if (!process.waitForFinished()) {
         qWarning() << "Login items is changed. " << process.errorString();
@@ -326,12 +343,13 @@ void ConfigHandler::setStartupLaunch(const bool start)
         autostartDir.mkpath(".");
     }
 
-    QFile file(path + "Flameshot.desktop");
+    QFile file(path + "SnapRack.desktop");
     if (start) {
         if (file.open(QIODevice::WriteOnly)) {
-            QByteArray data("[Desktop Entry]\nName=flameshot\nIcon=flameshot"
-                            "\nExec=flameshot\nTerminal=false\nType=Application"
-                            "\nX-GNOME-Autostart-enabled=true\n");
+            QByteArray data(
+              "[Desktop Entry]\nName=SnapRack\nIcon=org.snaprack.SnapRack"
+              "\nExec=snaprack\nTerminal=false\nType=Application"
+              "\nX-GNOME-Autostart-enabled=true\n");
             file.write(data);
         }
     } else {
@@ -349,18 +367,18 @@ void ConfigHandler::setStartupLaunch(const bool start)
     if (start) {
         QString app_path =
           QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
-        bootUpSettings.setValue("Flameshot", app_path);
+        bootUpSettings.setValue("SnapRack", app_path);
 
         // set application workdir
-        bootUpPath.beginGroup("flameshot.exe");
+        bootUpPath.beginGroup("snaprack.exe");
         bootUpPath.setValue("Path", QCoreApplication::applicationDirPath());
         bootUpPath.endGroup();
 
     } else {
-        bootUpSettings.remove("Flameshot");
+        bootUpSettings.remove("SnapRack");
 
         // remove application workdir
-        bootUpPath.beginGroup("flameshot.exe");
+        bootUpPath.beginGroup("snaprack.exe");
         bootUpPath.remove("");
         bootUpPath.endGroup();
     }

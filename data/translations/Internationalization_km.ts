@@ -2320,8 +2320,8 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="171"/>
-        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in flameshot.ini to activate the grim-based general wayland screenshot adapter</source>
-        <translation>ប្រសិនបើការកំណត់ useGrimAdapter មិនត្រូវបានបើក ពិធីការ dbus នឹងត្រូវប្រើ។ គួរកត់សម្គាល់ថាការប្រើពិធីការ dbus នៅក្រោម Wayland មិនត្រូវបានណែនាំទេ។ គួរបើកការកំណត់ useGrimAdapter ក្នុង flameshot.ini ដើម្បីបើកអាដាប់ទ័រថតអេក្រង់ Wayland ទូទៅដែលផ្អែកលើ grim</translation>
+        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in snaprack.ini to activate the grim-based general wayland screenshot adapter</source>
+        <translation>ប្រសិនបើការកំណត់ useGrimAdapter មិនត្រូវបានបើក ពិធីការ dbus នឹងត្រូវប្រើ។ គួរកត់សម្គាល់ថាការប្រើពិធីការ dbus នៅក្រោម Wayland មិនត្រូវបានណែនាំទេ។ គួរបើកការកំណត់ useGrimAdapter ក្នុង snaprack.ini ដើម្បីបើកអាដាប់ទ័រថតអេក្រង់ Wayland ទូទៅដែលផ្អែកលើ grim</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="182"/>

@@ -7,10 +7,10 @@ set(FLAMESHOT_VERSION 15.0.0)
 set(GIT_API_URL "https://api.github.com/repos/flameshot-org/flameshot/releases/latest")
 
 project(
-  flameshot
+  snaprack
   VERSION ${FLAMESHOT_VERSION}
   LANGUAGES CXX)
-set(PROJECT_NAME_CAPITALIZED "Flameshot")
+set(PROJECT_NAME_CAPITALIZED "SnapRack")
 
 include(FetchContent)
 #Must be set before fetching external content!
@@ -158,7 +158,7 @@ endif()
 add_subdirectory(src)
 
 # CPack
-set(CPACK_PACKAGE_VENDOR "flameshot-org")
+set(CPACK_PACKAGE_VENDOR "snaprack")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Powerful yet simple to use screenshot software.")
 set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
 # Stamp every build with a monotonically increasing Debian revision so
@@ -184,9 +184,9 @@ execute_process(
 # when squash merges shrink the commit count.
 string(TIMESTAMP GIT_BUILD_STAMP "%Y%m%d%H%M" UTC)
 set(CPACK_DEBIAN_PACKAGE_RELEASE "devin.${GIT_BUILD_STAMP}.${GIT_SHORT_HASH}")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://flameshot.org")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/walden0o/flameshot-rack")
 set(CPACK_PACKAGE_CONTACT "flameshot-org developers <info@flameshot.org>")
-set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/data/img/app/org.flameshot.Flameshot.svg") # TODO: Can any generator make
+set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/data/img/app/org.snaprack.SnapRack.svg") # TODO: Can any generator make
 # use of this?
 set(CPACK_PACKAGE_DESCRIPTION_FILE "${CMAKE_SOURCE_DIR}/README.md") # TODO: Where is this used? Do we need a better
 # source?

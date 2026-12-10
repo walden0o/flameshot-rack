@@ -100,7 +100,7 @@ cmake --build build -j $(nproc)
 %install
 %if 0%{?suse_version}
 DESTDIR=%{buildroot} cmake --install build
-%suse_update_desktop_file -r org.flameshot.Flameshot Utility X-SuSE-DesktopUtility
+%suse_update_desktop_file -r org.snaprack.SnapRack Utility X-SuSE-DesktopUtility
 %else
 %cmake_install
 %endif
@@ -132,13 +132,13 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %dir %{_datadir}/bash-completion/completions
 %dir %{_datadir}/zsh/site-functions
 %{_bindir}/%{name}
-%{_datadir}/applications/org.flameshot.Flameshot.desktop
-%{_datadir}/metainfo/org.flameshot.Flameshot.metainfo.xml
+%{_datadir}/applications/org.snaprack.SnapRack.desktop
+%{_datadir}/metainfo/org.snaprack.SnapRack.metainfo.xml
 %{_datadir}/bash-completion/completions/%{name}
 %{_datadir}/zsh/site-functions/_%{name}
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
-%{_datadir}/dbus-1/interfaces/org.flameshot.Flameshot.xml
-%{_datadir}/dbus-1/services/org.flameshot.Flameshot.service
+%{_datadir}/dbus-1/interfaces/org.snaprack.SnapRack.xml
+%{_datadir}/dbus-1/services/org.snaprack.SnapRack.service
 %{_datadir}/icons/hicolor/*/apps/*.png
 %{_datadir}/icons/hicolor/scalable/apps/*.svg
 %{_mandir}/man1/%{name}.1*

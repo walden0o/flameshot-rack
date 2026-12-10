@@ -4,17 +4,17 @@ SPDX-FileCopyrightText: none
 SPDX-License-Identifier: CC0-1.0
 -->
 <component type="desktop-application">
-  <id>org.flameshot.Flameshot</id>
+  <id>org.snaprack.SnapRack</id>
   
   <metadata_license>CC0-1.0</metadata_license>
 
   <project_license>GPL-3.0-or-later</project_license>
 
-  <name>Flameshot</name>
+  <name>SnapRack</name>
   
-  <translation type="qt">flameshot</translation>
+  <translation type="qt">snaprack</translation>
 
-  <developer id="org.flameshot">
+  <developer id="org.snaprack">
     <name>Flameshot Developers</name>
   </developer>
 
@@ -77,7 +77,7 @@ SPDX-License-Identifier: CC0-1.0
 
   <update_contact>https://github.com/flameshot-org/flameshot/issues/new</update_contact>
 
-  <launchable type="desktop-id">org.flameshot.Flameshot.desktop</launchable>
+  <launchable type="desktop-id">org.snaprack.SnapRack.desktop</launchable>
 
   <branding>
     <color type="primary" scheme_preference="light">#d6a8e3</color>

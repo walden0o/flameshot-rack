@@ -1,8 +1,8 @@
 <RCC>
     <qresource prefix="/">
-        <file>img/app/org.flameshot.Flameshot.svg</file>
+        <file>img/app/org.snaprack.SnapRack.svg</file>
         <file>img/app/flameshot.svg</file>
-        <file>img/app/org.flameshot.Flameshot.png</file>
+        <file>img/app/org.snaprack.SnapRack.png</file>
         <file>img/app/flameshot.png</file>
         <file>img/app/flameshot.mask.png</file>
         <file>img/app/flameshot.mask.svg</file>

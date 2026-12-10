@@ -2382,8 +2382,8 @@ Mogelijk moet je het &apos;#&apos;-teken insluiten. Voorbeeld: &apos;\#FFF&apos;
         <translation type="vanished">De universele wayland schermopname-adapter vereist Grim als de schermopname-component van wayland. Als de component voor het vastleggen van het scherm ontbreekt, installeer deze dan!</translation>
     </message>
     <message>
-        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in flameshot.ini to activate the grim-based general wayland screenshot adapter</source>
-        <translation type="vanished">Als de instelling useGrimAdapter niet is ingeschakeld, wordt het dbus-protocol gebruikt. Let op dat het gebruik van het dbus-protocol onder wayland wordt aangeraden. Het advies is om in flameshot.ini de instelling useGrimAdapter in te schakelen om de grim-based algemene wayland schermfoto-adapter te activeren</translation>
+        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in snaprack.ini to activate the grim-based general wayland screenshot adapter</source>
+        <translation type="vanished">Als de instelling useGrimAdapter niet is ingeschakeld, wordt het dbus-protocol gebruikt. Let op dat het gebruik van het dbus-protocol onder wayland wordt aangeraden. Het advies is om in snaprack.ini de instelling useGrimAdapter in te schakelen om de grim-based algemene wayland schermfoto-adapter te activeren</translation>
     </message>
     <message>
         <source>grim&apos;s screenshot component is implemented based on wlroots, it may not be used in GNOME or similar desktop environments</source>

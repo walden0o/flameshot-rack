@@ -39,6 +39,40 @@ QDir rackStorageDir(const QString& name)
     return dir;
 }
 
+// One-time migration of rack storage from the legacy flameshot branding:
+// AppDataLocation moved from <org=flameshot>/<app=flameshot> to
+// snaprack/snaprack; copy the old tree if the new one is empty.
+void migrateLegacyRackStorage()
+{
+    QDir current(
+      QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
+    QDir legacyRoot(current);
+    if (!legacyRoot.cdUp() || !legacyRoot.cdUp()) {
+        return;
+    }
+    legacyRoot.cd(QStringLiteral("flameshot"));
+    legacyRoot.cd(QStringLiteral("flameshot"));
+    const QDir legacyRack(legacyRoot.filePath(QStringLiteral("rack")));
+    const QDir currentRack(current.filePath(QStringLiteral("rack")));
+    if (!legacyRack.exists() ||
+        !currentRack.entryList(QDir::AllEntries | QDir::NoDotAndDotDot)
+           .isEmpty()) {
+        return;
+    }
+    for (const QString& sub :
+         { QStringLiteral("screenshots"), QStringLiteral("clipboard") }) {
+        const QDir src(legacyRack.filePath(sub));
+        if (!src.exists()) {
+            continue;
+        }
+        const QString dstPath = currentRack.filePath(sub);
+        currentRack.mkpath(sub);
+        for (const QString& file : src.entryList(QDir::Files)) {
+            QFile::copy(src.filePath(file), QDir(dstPath).filePath(file));
+        }
+    }
+}
+
 void persistModel(const RackContentModel& model, const QString& name)
 {
     QDir dir = rackStorageDir(name);
@@ -220,6 +254,7 @@ void RackService::ensureStarted()
     }
     if (!m_storageLoaded) {
         m_storageLoaded = true;
+        migrateLegacyRackStorage();
         m_model.restore(loadEntries(QStringLiteral("screenshots")));
         if (ConfigHandler().rackClipboardHistory()) {
             m_clipboardModel.restore(loadEntries(QStringLiteral("clipboard")));
