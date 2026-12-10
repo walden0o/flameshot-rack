@@ -32,36 +32,17 @@ if (APPLE)
     set(FLAMESHOT_ICONSET ${CMAKE_BINARY_DIR}/flameshot.iconset)
     set(FLAMESHOT_ICNS ${CMAKE_BINARY_DIR}/flameshot.icns)
 
-    # generate iconset
+    # generate iconset (script avoids nested quoting issues in inline bash -c)
     execute_process(
-            COMMAND bash "-c" "mkdir -p \"${FLAMESHOT_ICONSET}\""
+            COMMAND bash "${CMAKE_SOURCE_DIR}/packaging/macos/generate_icns.sh" "${FLAMESHOT_ICNS}"
+            RESULT_VARIABLE ICNS_RESULT
     )
-
-    execute_process(
-            COMMAND bash "-c" "sips -z 16 16     \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_16x16.png"
-            COMMAND bash "-c" "sips -z 32 32     \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_16x16@2x.png"
-            COMMAND bash "-c" "sips -z 32 32     \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_32x32.png"
-            COMMAND bash "-c" "sips -z 64 64     \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_32x32@2x.png"
-            COMMAND bash "-c" "sips -z 64 64     \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_64x64x.png"
-            COMMAND bash "-c" "sips -z 128 128   \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_64x64@2.png"
-            COMMAND bash "-c" "sips -z 128 128   \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_128x128.png"
-            COMMAND bash "-c" "sips -z 256 256   \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_128x128@2x.png"
-            COMMAND bash "-c" "sips -z 256 256   \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_256x256.png"
-            COMMAND bash "-c" "sips -z 512 512   \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_256x256@2x.png"
-            COMMAND bash "-c" "sips -z 512 512   \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_512x512.png"
-            COMMAND bash "-c" "sips -z 1024 1024 \"${CMAKE_SOURCE_DIR}\"/data/img/app/org.snaprack.SnapRack-1024.png --out \"${FLAMESHOT_ICONSET}\"/icon_512x512@2x.png"
-
-            COMMAND bash "-c" "iconutil -o \"${FLAMESHOT_ICNS}\" -c icns \"${FLAMESHOT_ICONSET}\""
-    )
-
-    execute_process(
-        COMMAND bash "-c" "rm -R \"${FLAMESHOT_ICONSET}\""
-    )
-
-    execute_process(
-        # copy icon from cache generated on the localhost if generation on CI failed
-        COMMAND bash "-c" "[[ -r '\"${FLAMESHOT_ICNS}\"' ]] || cp \"${CMAKE_SOURCE_DIR}\"/packaging/macos/flameshot.icns \"${FLAMESHOT_ICNS}\""
-    )
+    if (NOT ICNS_RESULT EQUAL 0)
+        # fall back to the cached icns if generation failed
+        execute_process(
+                COMMAND cp "${CMAKE_SOURCE_DIR}/packaging/macos/flameshot.icns" "${FLAMESHOT_ICNS}"
+        )
+    endif()
 
     # Set application icon
     set(MACOSX_BUNDLE_ICON_FILE flameshot.icns)
