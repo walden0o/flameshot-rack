@@ -46,13 +46,13 @@ void migrateLegacyRackStorage()
 {
     QDir current(
       QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
-    QDir legacyRoot(current);
-    if (!legacyRoot.cdUp() || !legacyRoot.cdUp()) {
-        return;
-    }
-    legacyRoot.cd(QStringLiteral("flameshot"));
-    legacyRoot.cd(QStringLiteral("flameshot"));
-    const QDir legacyRack(legacyRoot.filePath(QStringLiteral("rack")));
+    // The new data directory may not exist yet on first launch, so resolve the
+    // two parent levels lexically instead of using QDir::cdUp() (which can
+    // fail before the directory has been created).
+    const QString dataRoot =
+      QDir::cleanPath(current.absoluteFilePath(QStringLiteral("../..")));
+    const QDir legacyRack(dataRoot +
+                          QStringLiteral("/flameshot/flameshot/rack"));
     const QDir currentRack(current.filePath(QStringLiteral("rack")));
     if (!legacyRack.exists() ||
         !currentRack.entryList(QDir::AllEntries | QDir::NoDotAndDotDot)
