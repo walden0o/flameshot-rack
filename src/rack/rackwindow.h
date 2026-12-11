@@ -114,5 +114,6 @@ private:
     QTimer m_closeTimer;
     QTimer m_pointerTimer;
     QElapsedTimer m_hotZoneSince;
+    bool m_clickBlocked = false;
     QPropertyAnimation m_animation;
 };

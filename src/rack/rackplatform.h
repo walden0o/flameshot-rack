@@ -16,4 +16,9 @@ bool rackSupported();
 // by the desktop environment, so flameshot does not register them.
 bool hotkeysSelfRegistered();
 
+// Global mouse button state, polled alongside the cursor position. Used to
+// suppress rack expansion while the user clicks through menus, window
+// buttons and other UI sharing the screen edge with the hot zone.
+bool mouseButtonsPressed();
+
 } // namespace rackplatform

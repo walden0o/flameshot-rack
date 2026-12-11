@@ -3,6 +3,8 @@
 
 #include "rackwindow.h"
 
+#include "rackplatform.h"
+
 #include <QApplication>
 #include <QCloseEvent>
 #include <QDesktopServices>
@@ -566,7 +568,17 @@ void RackWindow::trackPointer()
                                hovered->availableGeometry(),
                                cursor,
                                rackPositionFromName(m_position));
-    if (inHotZone) {
+    // Clicking menus, tray icons and window buttons shares the screen edge
+    // with the hot zone, so hovering alone cannot tell a deliberate summon
+    // apart from unrelated edge activity. Any click while collapsed blocks
+    // expansion until the cursor has left the hot zone at least once.
+    if (!m_expanded && rackplatform::mouseButtonsPressed()) {
+        m_clickBlocked = true;
+    }
+    if (!inHotZone) {
+        m_clickBlocked = false;
+    }
+    if (inHotZone && !m_clickBlocked) {
         if (!m_hotZoneSince.isValid()) {
             m_hotZoneSince.start();
         }

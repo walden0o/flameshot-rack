@@ -187,6 +187,7 @@ if (UNIX AND NOT APPLE)
 target_link_libraries(
         flameshot
         Qt${QT_VERSION_MAJOR}::DBus
+        xcb
 )
 endif()
 if (APPLE)
