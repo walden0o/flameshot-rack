@@ -145,18 +145,18 @@ int CallSnapRack(int argc, wchar_t* argv[], bool wait)
     return exitCode;
 }
 
-// Console 'wrapper' for flameshot on windows
+// Console wrapper for SnapRack on Windows.
 int wmain(int argc, wchar_t* argv[])
 {
-    // if no args, do not wait for stdout => return 0.
-    // If args exist, wait and return flameshot's exit code.
+    // If no args, do not wait for stdout => return 0.
+    // If args exist, wait and return SnapRack's exit code.
     if (argc == 1) {
         std::cout << "Starting snaprack in daemon mode" << std::endl;
-        int code = CallFlameshot(argc, argv, false);
+        int code = CallSnapRack(argc, argv, false);
         std::cout.flush();
         return code;
     } else {
-        int code = CallFlameshot(argc, argv, true);
+        int code = CallSnapRack(argc, argv, true);
         std::cout.flush();
         return code;
     }
