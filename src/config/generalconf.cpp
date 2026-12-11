@@ -73,9 +73,7 @@ GeneralConf::GeneralConf(QWidget* parent)
     initSaveAfterCopy();
     initCopyPathAfterSave();
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     initRackSettings();
-#endif
 #ifdef ENABLE_IMGUR
     beginGroup(tr("Upload"));
     initCopyAndCloseAfterUpload();
@@ -151,11 +149,11 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
 #endif
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     m_useX11LegacyScreenshot->setChecked(config.useX11LegacyScreenshot());
+#endif
     m_rackDisplayMode->setCurrentIndex(
       config.rackDisplayMode() == QStringLiteral("always") ? 1 : 0);
     m_rackPosition->setCurrentIndex(
       std::max(0, m_rackPosition->findData(config.rackPosition())));
-#endif
 }
 
 void GeneralConf::updateComponents()
@@ -431,8 +429,8 @@ void GeneralConf::initAllowMultipleGuiInstances()
 {
     m_allowMultipleGuiInstances = new SwitchRow(
       tr("Allow multiple snaprack GUI instances simultaneously"), this);
-    m_allowMultipleGuiInstances->setToolTip(tr(
-      "This allows you to take screenshots of SnapRack itself for example"));
+    m_allowMultipleGuiInstances->setToolTip(
+      tr("This allows you to take screenshots of SnapRack itself for example"));
     addSetting(m_allowMultipleGuiInstances);
     connect(m_allowMultipleGuiInstances,
             &QCheckBox::clicked,
@@ -442,8 +440,7 @@ void GeneralConf::initAllowMultipleGuiInstances()
 
 void GeneralConf::initAutoCloseIdleDaemon()
 {
-    m_autoCloseIdleDaemon =
-      new SwitchRow(tr("Close snaprack when idle"), this);
+    m_autoCloseIdleDaemon = new SwitchRow(tr("Close snaprack when idle"), this);
     m_autoCloseIdleDaemon->setToolTip(tr(
       "Automatically close daemon (background process) when it is not needed"));
     addSetting(m_autoCloseIdleDaemon);
@@ -730,7 +727,6 @@ void GeneralConf::addSettingLayout(QLayout* layout)
 
 void GeneralConf::initRackSettings()
 {
-#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     beginGroup(tr("Rack"));
     auto* layout = m_groupLayout;
     QWidget* group = m_groupLayout->parentWidget();
@@ -757,8 +753,6 @@ void GeneralConf::initRackSettings()
     positionRow->addWidget(positionLabel);
     positionRow->addWidget(m_rackPosition, 1);
     layout->addLayout(positionRow);
-
-#endif
 }
 
 void GeneralConf::saveAfterCopyChanged(bool checked)
