@@ -20,8 +20,8 @@
 #include <QThread>
 
 #ifdef Q_OS_MACOS
-#  include <objc/message.h>
-#  include <objc/runtime.h>
+#include <objc/message.h>
+#include <objc/runtime.h>
 #endif
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
@@ -158,10 +158,10 @@ static void disableAppNap()
     if (!processInfo) {
         return;
     }
-    id reason = reinterpret_cast<id (*)(Class, SEL, const char*)>(
-      objc_msgSend)(objc_getClass("NSString"),
-                    sel_registerName("stringWithUTF8String:"),
-                    "Rack hover polling must keep running");
+    id reason = reinterpret_cast<id (*)(Class, SEL, const char*)>(objc_msgSend)(
+      objc_getClass("NSString"),
+      sel_registerName("stringWithUTF8String:"),
+      "Rack hover polling must keep running");
     // NSActivityUserInitiatedAllowingIdleSystemSleep = 0x00FFFFFFULL
     reinterpret_cast<id (*)(id, SEL, unsigned long long, id)>(objc_msgSend)(
       processInfo,
@@ -635,8 +635,7 @@ void FlameshotDaemon::handleReplyCheckUpdates(QNetworkReply* reply)
                 QDesktopServices::openUrl(QUrl(m_appLatestUrl));
             }
         } else if (m_showManualCheckAppUpdateStatus) {
-            sendTrayNotification(tr("You have the latest version"),
-                                 "SnapRack");
+            sendTrayNotification(tr("You have the latest version"), "SnapRack");
         }
     } else {
         qWarning() << "Failed to get information about the latest version. "
