@@ -87,7 +87,7 @@ jobs:
         if: matrix.dist.arch == 'intel'
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.8.*'
+          version: '6.10.*'
           target: 'desktop'
 
       - name: Qt6_DIR for cmake
