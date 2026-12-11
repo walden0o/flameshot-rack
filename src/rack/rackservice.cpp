@@ -54,9 +54,16 @@ void migrateLegacyRackStorage()
     const QDir legacyRack(dataRoot +
                           QStringLiteral("/flameshot/flameshot/rack"));
     const QDir currentRack(current.filePath(QStringLiteral("rack")));
-    if (!legacyRack.exists() ||
-        !currentRack.entryList(QDir::AllEntries | QDir::NoDotAndDotDot)
-           .isEmpty()) {
+    bool currentHasEntries = false;
+    for (const QString& sub :
+         { QStringLiteral("screenshots"), QStringLiteral("clipboard") }) {
+        const QDir dst(currentRack.filePath(sub));
+        if (!dst.entryList(QDir::Files | QDir::NoDotAndDotDot).isEmpty()) {
+            currentHasEntries = true;
+            break;
+        }
+    }
+    if (!legacyRack.exists() || currentHasEntries) {
         return;
     }
     for (const QString& sub :
