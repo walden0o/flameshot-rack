@@ -89,7 +89,6 @@ jobs:
         with:
           version: '6.8.*'
           target: 'desktop'
-          modules: 'qtsvg'
 
       - name: Qt6_DIR for cmake
         run: |
