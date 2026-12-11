@@ -30,7 +30,7 @@ set(CMAKE_AUTOUIC ON)
 # set application icon
 if (APPLE)
     set(FLAMESHOT_ICONSET ${CMAKE_BINARY_DIR}/flameshot.iconset)
-    set(FLAMESHOT_ICNS ${CMAKE_BINARY_DIR}/flameshot.icns)
+    set(FLAMESHOT_ICNS ${CMAKE_BINARY_DIR}/snaprack.icns)
 
     # generate iconset (script avoids nested quoting issues in inline bash -c)
     execute_process(
@@ -40,12 +40,12 @@ if (APPLE)
     if (NOT ICNS_RESULT EQUAL 0)
         # fall back to the cached icns if generation failed
         execute_process(
-                COMMAND cp "${CMAKE_SOURCE_DIR}/packaging/macos/flameshot.icns" "${FLAMESHOT_ICNS}"
+                COMMAND cp "${CMAKE_SOURCE_DIR}/packaging/macos/snaprack.icns" "${FLAMESHOT_ICNS}"
         )
     endif()
 
     # Set application icon
-    set(MACOSX_BUNDLE_ICON_FILE flameshot.icns)
+    set(MACOSX_BUNDLE_ICON_FILE snaprack.icns)
 
     # And this part tells CMake where to find and install the file itself
     set(APP_ICON_MACOSX ${FLAMESHOT_ICNS})
