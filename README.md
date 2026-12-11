@@ -87,7 +87,7 @@ On Windows the main binary produces no console output; use `snaprack-cli.exe` fo
 
 ### The rack
 
-- **Hover** the top edge of the screen near the rack position (default: top-right, configurable left/center/right) and the clothesline unfolds.
+- **Hover** the top edge of the screen near the rack position (default: top-right, configurable left/center/right) and the clothesline unfolds. The cursor must rest there for a beat (~400 ms) — merely passing through the top edge never triggers it.
 - **Click** a card to copy its content back to the clipboard.
 - **Drag** a card out of the rack to drop it as a PNG file into any target.
 - The rack hides itself while you are capturing, so it never appears inside your screenshots.
