@@ -77,8 +77,27 @@ jobs:
           echo "VER_INFO=${ver_info}" >> $GITHUB_ENV
           echo "GIT_HASH=${git_hash}" >> $GITHUB_ENV
 
-      - name: Install Qt
+      - name: Install Qt (brew, arm64)
+        if: matrix.dist.arch != 'intel'
         run: brew install qt@6 || brew install qt@6
+
+      # brew installs hang for close to an hour on the macos-26-intel
+      # runners, so intel pulls prebuilt Qt binaries from the Qt CDN instead.
+      - name: Install Qt (aqt, intel)
+        if: matrix.dist.arch == 'intel'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          target: 'desktop'
+          modules: 'qtsvg'
+
+      - name: Qt6_DIR for cmake
+        run: |
+          if [ "${{ matrix.dist.arch }}" = "intel" ]; then
+            echo "SNAPRACK_QT6_DIR=$Qt6_DIR" >> $GITHUB_ENV
+          else
+            echo "SNAPRACK_QT6_DIR=$(brew --prefix qt@6)/lib/cmake/Qt6" >> $GITHUB_ENV
+          fi
 
       - name: Print build environment
         run: |
@@ -99,7 +118,7 @@ jobs:
             -GNinja \
             -S . \
             -B "${DIR_BUILD}" \
-            -DQt6_DIR="$(brew --prefix qt@6)/lib/cmake/Qt6" \
+            -DQt6_DIR="${SNAPRACK_QT6_DIR}" \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
             -DCMAKE_OSX_SYSROOT="$(xcrun --sdk macosx --show-sdk-path)" \
             -DUSE_MONOCHROME_ICON=True
