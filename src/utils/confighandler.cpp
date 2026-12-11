@@ -15,6 +15,7 @@
 #include <QMap>
 #include <QSharedPointer>
 #include <QStandardPaths>
+#include <QTimer>
 #include <QVector>
 #include <stdexcept>
 
@@ -263,9 +264,16 @@ ConfigHandler::ConfigHandler()
                          [](const QString& fileName) {
                              emit getInstance()->fileChanged();
 
-                             if (QFile(fileName).exists()) {
-                                 m_configWatcher->addPath(fileName);
-                             }
+                             // The write is atomic (write-then-rename), so
+                             // the path can momentarily not exist when this
+                             // fires; defer the re-add until the replacement
+                             // has settled or the watch is lost for good.
+                             QTimer::singleShot(0, [fileName]() {
+                                 if (m_configWatcher &&
+                                     QFile(fileName).exists()) {
+                                     m_configWatcher->addPath(fileName);
+                                 }
+                             });
                              if (m_skipNextErrorCheck) {
                                  m_skipNextErrorCheck = false;
                                  return;
@@ -532,6 +540,14 @@ void ConfigHandler::setValue(const QString& key, const QVariant& value)
         m_skipNextErrorCheck = true;
         auto val = valueHandler(key)->representation(value);
         m_settings.setValue(key, val);
+        // Flush now so the change is visible to other readers before the
+        // notification goes out, then notify explicitly: the file watcher
+        // is only a best-effort backup channel. On macOS the ini file is
+        // replaced atomically (write-then-rename), which invalidates the
+        // kqueue watch, and re-adding it races with the replacement — once
+        // lost, no configuration change ever reaches the daemon again.
+        m_settings.sync();
+        emit getInstance()->fileChanged();
     }
 }
 

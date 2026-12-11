@@ -37,6 +37,19 @@ void setActivationPolicyAccessory()
     setActivationPolicy(NSApplicationActivationPolicyAccessory);
 }
 
+// An accessory application's windows do not become key when shown, and the
+// first click on them only activates the application without reaching the
+// control underneath. Explicitly activating makes the just-opened window
+// receive the very first click.
+void activateApplication()
+{
+    auto sharedApp = reinterpret_cast<id (*)(id, SEL)>(objc_msgSend);
+    id nsApp = sharedApp(reinterpret_cast<id>(objc_getClass("NSApplication")),
+                         sel_registerName("sharedApplication"));
+    reinterpret_cast<void (*)(id, SEL, long)>(objc_msgSend)(
+      nsApp, sel_registerName("activateIgnoringOtherApps:"), YES);
+}
+
 constexpr const char* visibleInDockProperty = "_visibleInDock";
 
 // NSMainMenuWindowLevel (24) + 2: above the menu bar, its status items and
@@ -358,6 +371,11 @@ void Flameshot::config()
         showDockIcon(m_configWindow);
 #endif
     }
+#if defined(Q_OS_MACOS)
+    activateApplication();
+#endif
+    m_configWindow->raise();
+    m_configWindow->activateWindow();
 }
 
 void Flameshot::info()
