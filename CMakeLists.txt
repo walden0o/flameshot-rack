@@ -184,7 +184,7 @@ execute_process(
 # when squash merges shrink the commit count.
 string(TIMESTAMP GIT_BUILD_STAMP "%Y%m%d%H%M" UTC)
 set(CPACK_DEBIAN_PACKAGE_RELEASE "devin.${GIT_BUILD_STAMP}.${GIT_SHORT_HASH}")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/walden0o/flameshot-rack")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/walden0o/snaprack")
 set(CPACK_PACKAGE_CONTACT "flameshot-org developers <info@flameshot.org>")
 set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/data/img/app/org.snaprack.SnapRack.svg") # TODO: Can any generator make
 # use of this?
