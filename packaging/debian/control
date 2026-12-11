@@ -1,4 +1,4 @@
-Source: flameshot
+Source: snaprack
 Section: graphics
 Priority: optional
 Maintainer: Boyuan Yang <byang@debian.org>
@@ -17,7 +17,7 @@ Homepage: https://flameshot.org/
 Vcs-Browser: https://github.com/flameshot-org/flameshot
 Vcs-Git: https://github.com/flameshot-org/flameshot.git
 
-Package: flameshot
+Package: snaprack
 Architecture: any
 # Ubuntu noble expanded shlibs are suffixed with t64 for Qt dependencies, later versions of Ubuntu reverted back without suffix so make it future proof
 # ${shlibs:Depends},

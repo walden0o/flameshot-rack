@@ -2375,8 +2375,8 @@ Anda mungkin perlu untuk escape dari tanda &apos;#&apos; seperti pada &apos;\#FF
         <translation type="vanished">Adapter tangkapan layar wayland universal membutuhkan Grim sebagai komponen tangkapan layar wayland. Jika komponen tangkapan layar tidak ada, silakan pasang!</translation>
     </message>
     <message>
-        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in flameshot.ini to activate the grim-based general wayland screenshot adapter</source>
-        <translation type="vanished">Jika pengaturan useGrimAdapter tidak diaktifkan, protokol dbus akan digunakan. Perlu dicatat bahwa penggunaan protokol dbus di wayland tidak disarankan. Disarankan untuk mengaktifkan pengaturan useGrimAdapter di flameshot.ini untuk mengaktifkan adaptor tangkapan layar wayland umum berbasis grim</translation>
+        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in snaprack.ini to activate the grim-based general wayland screenshot adapter</source>
+        <translation type="vanished">Jika pengaturan useGrimAdapter tidak diaktifkan, protokol dbus akan digunakan. Perlu dicatat bahwa penggunaan protokol dbus di wayland tidak disarankan. Disarankan untuk mengaktifkan pengaturan useGrimAdapter di snaprack.ini untuk mengaktifkan adaptor tangkapan layar wayland umum berbasis grim</translation>
     </message>
     <message>
         <source>grim&apos;s screenshot component is implemented based on wlroots, it may not be used in GNOME or similar desktop environments</source>

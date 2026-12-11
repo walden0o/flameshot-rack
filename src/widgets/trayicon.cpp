@@ -3,6 +3,7 @@
 #include "core/flameshot.h"
 #include "core/flameshotdaemon.h"
 #include "core/qguiappcurrentscreen.h"
+#include "rack/rackplatform.h"
 #include "utils/confighandler.h"
 #include "utils/globalvalues.h"
 
@@ -25,7 +26,7 @@ TrayIcon::TrayIcon(QObject* parent)
     initMenu();
     initScreenMenu();
 
-    setToolTip(QStringLiteral("Flameshot"));
+    setToolTip(QStringLiteral("SnapRack"));
 #if defined(Q_OS_MACOS)
     // Because of the following issues on MacOS "Catalina":
     // https://bugreports.qt.io/browse/QTBUG-86393
@@ -79,7 +80,7 @@ TrayIcon::TrayIcon(QObject* parent)
 
     if (ConfigHandler().showStartupLaunchMessage()) {
         showMessage(
-          "Flameshot",
+          "SnapRack",
           QObject::tr(
             "Hello, I'm here! Click icon in the tray to take a screenshot or "
             "click with a right button to see more options."),
@@ -176,9 +177,7 @@ void TrayIcon::initMenu()
     m_rackAction = new QAction(tr("&Rack"), this);
     m_rackAction->setCheckable(true);
     m_rackAction->setChecked(ConfigHandler().rackEnabled());
-    // The rack only works on X11 (global pointer polling + always-on-top).
-    m_rackAction->setVisible(QGuiApplication::platformName() ==
-                             QLatin1String("xcb"));
+    m_rackAction->setVisible(rackplatform::rackSupported());
     connect(m_rackAction, &QAction::toggled, this, [](bool checked) {
         ConfigHandler().setRackEnabled(checked);
     });

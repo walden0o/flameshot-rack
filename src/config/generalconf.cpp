@@ -430,9 +430,9 @@ void GeneralConf::initCheckForUpdates()
 void GeneralConf::initAllowMultipleGuiInstances()
 {
     m_allowMultipleGuiInstances = new SwitchRow(
-      tr("Allow multiple flameshot GUI instances simultaneously"), this);
+      tr("Allow multiple snaprack GUI instances simultaneously"), this);
     m_allowMultipleGuiInstances->setToolTip(tr(
-      "This allows you to take screenshots of Flameshot itself for example"));
+      "This allows you to take screenshots of SnapRack itself for example"));
     addSetting(m_allowMultipleGuiInstances);
     connect(m_allowMultipleGuiInstances,
             &QCheckBox::clicked,
@@ -443,7 +443,7 @@ void GeneralConf::initAllowMultipleGuiInstances()
 void GeneralConf::initAutoCloseIdleDaemon()
 {
     m_autoCloseIdleDaemon =
-      new SwitchRow(tr("Close flameshot when idle"), this);
+      new SwitchRow(tr("Close snaprack when idle"), this);
     m_autoCloseIdleDaemon->setToolTip(tr(
       "Automatically close daemon (background process) when it is not needed"));
     addSetting(m_autoCloseIdleDaemon);
@@ -457,7 +457,7 @@ void GeneralConf::initAutostart()
 {
     m_autostart = new SwitchRow(tr("Launch in background at startup"), this);
     m_autostart->setToolTip(tr(
-      "Launch Flameshot daemon (background process) when computer is booted"));
+      "Launch SnapRack daemon (background process) when computer is booted"));
     addSetting(m_autostart);
 
     connect(

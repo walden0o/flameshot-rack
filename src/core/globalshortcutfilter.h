@@ -13,14 +13,17 @@ class GlobalShortcutFilter
     Q_OBJECT
 public:
     explicit GlobalShortcutFilter(QObject* parent = nullptr);
+    ~GlobalShortcutFilter() override;
 
     bool nativeEventFilter(const QByteArray& eventType,
                            void* message,
                            qintptr* result);
 
 private:
-    quint32 getNativeModifier(Qt::KeyboardModifiers modifiers);
-    quint32 nativeKeycode(Qt::Key key);
-    bool registerShortcut(quint32 nativeKey, quint32 nativeMods);
-    bool unregisterShortcut(quint32 nativeKey, quint32 nativeMods);
+    void reloadConfiguration();
+    void registerHotkeys();
+    void unregisterHotkeys();
+
+    bool m_captureRegistered = false;
+    bool m_historyRegistered = false;
 };

@@ -146,6 +146,31 @@ public:
 };
 } // namespace
 
+// Transparent overlay raised above the card list so the clothesline rope is
+// never overpainted by the list viewport. Mouse-transparent: it only paints.
+class RopeOverlay : public QWidget
+{
+public:
+    explicit RopeOverlay(RackWindow* rack)
+      : QWidget(rack)
+      , m_rack(rack)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_TranslucentBackground);
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        m_rack->paintRope(painter);
+    }
+
+private:
+    RackWindow* m_rack;
+};
+
 RackWindow::RackWindow(RackContentModel& model,
                        RackContentModel& clipboardModel)
   : QWidget(nullptr,
@@ -157,6 +182,13 @@ RackWindow::RackWindow(RackContentModel& model,
 {
     setObjectName(QStringLiteral("rack-window"));
     setAttribute(Qt::WA_TranslucentBackground);
+#ifdef Q_OS_MACOS
+    // Qt tool windows are panels that hide while the application is inactive
+    // and reappear as soon as any window activates it. The capture overlay
+    // activates the application, which would resurrect the rack in the middle
+    // of a capture even though it was explicitly hidden beforehand.
+    setAttribute(Qt::WA_MacAlwaysShowToolWindow);
+#endif
     setAttribute(Qt::WA_ShowWithoutActivating);
     setAttribute(Qt::WA_QuitOnClose, false);
     m_body = new QWidget(this);
@@ -312,6 +344,10 @@ void RackWindow::setView(View view)
     }
     m_screenshotsTab->setChecked(view == View::Screenshots);
     m_clipboardTab->setChecked(view == View::Clipboard);
+    m_ropeOverlay = new RopeOverlay(this);
+    m_ropeOverlay->setGeometry(rect());
+    m_ropeOverlay->raise();
+    m_ropeOverlay->show();
     retranslateUi();
 }
 
@@ -360,6 +396,13 @@ void RackWindow::setPosition(const QString& position)
 // exists on screen while expanded. Always mode stays visible.
 void RackWindow::updateVisibility()
 {
+    // A capture in progress owns the screen: the rack must stay hidden no
+    // matter which state change re-evaluates visibility, or it ends up both
+    // on screen during the capture and inside the grabbed pixels.
+    if (!m_captureSources.isEmpty()) {
+        hide();
+        return;
+    }
     if (m_serviceEnabled &&
         (m_expanded || m_mode == QStringLiteral("always"))) {
         show();
@@ -378,6 +421,14 @@ void RackWindow::setCaptureActive(const QString& source, bool active)
     m_closeTimer.stop();
     if (!m_captureSources.isEmpty()) {
         m_animation.stop();
+#ifdef Q_OS_MACOS
+        // Window server transactions are ordered per client but the
+        // compositor applies them asynchronously, so a screen grab issued
+        // right after hide() can still catch the rack. Moving the window
+        // off screen first makes every intermediate frame harmless: while
+        // the removal is in flight the window is simply not on any display.
+        move(-10000, -10000);
+#endif
         hide();
     } else if (m_serviceEnabled) {
         m_expanded = m_mode == QStringLiteral("always");
@@ -645,14 +696,14 @@ QDir RackWindow::exportDirectory()
 
 void RackWindow::removeExportedFile(const QString& id)
 {
-    exportDirectory().remove(QStringLiteral("Flameshot-%1.png").arg(id));
+    exportDirectory().remove(QStringLiteral("SnapRack-%1.png").arg(id));
 }
 
 void RackWindow::purgeExportedFiles()
 {
     QDir directory = exportDirectory();
     const auto files =
-      directory.entryList({ QStringLiteral("Flameshot-*.png") }, QDir::Files);
+      directory.entryList({ QStringLiteral("SnapRack-*.png") }, QDir::Files);
     for (const QString& file : files) {
         directory.remove(file);
     }
@@ -666,7 +717,7 @@ QString RackWindow::exportEntry(const RackEntry& value)
         return {};
     }
     const QString path =
-      directory.filePath(QStringLiteral("Flameshot-%1.png").arg(value.id));
+      directory.filePath(QStringLiteral("SnapRack-%1.png").arg(value.id));
     if (!value.image.save(path, "PNG")) {
         m_hint->setText(tr("Could not prepare the image file"));
         return {};
@@ -777,6 +828,15 @@ void RackWindow::retranslateUi()
     refresh();
 }
 
+void RackWindow::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    if (m_ropeOverlay) {
+        m_ropeOverlay->setGeometry(rect());
+        m_ropeOverlay->raise();
+    }
+}
+
 void RackWindow::paintEvent(QPaintEvent*)
 {
     QPainter painter(this);
@@ -791,31 +851,50 @@ void RackWindow::paintEvent(QPaintEvent*)
     painter.setPen(palette().color(QPalette::Mid));
     painter.setBrush(bodyGrad);
     painter.drawRoundedRect(bodyRect, 18, 18);
-    if (m_expanded && m_view == View::Screenshots && m_list->count() > 0) {
-        // The clothesline: one rope anchored across the cards row. Delegates
-        // drop a string and pin from each card up to this line.
-        const QRect itemRect = m_list->visualItemRect(m_list->item(0));
-        const qreal top =
-          m_list->viewport()->mapTo(this, QPoint(0, itemRect.top())).y() +
-          RackRopeOffset;
-        const qreal left = m_body->geometry().left() + 14;
-        const qreal right = m_body->geometry().right() - 14;
-        // Gentle sag makes the rope read as a rope, not a divider.
-        painter.setPen(QPen(palette().color(QPalette::Dark), 1.4));
-        painter.setBrush(Qt::NoBrush);
-        QPainterPath rope;
-        rope.moveTo(QPointF(left, top));
-        rope.quadTo(QPointF((left + right) / 2.0, top + 9),
-                    QPointF(right, top));
-        painter.drawPath(rope);
-        painter.setPen(Qt::NoPen);
-        painter.setBrush(palette().color(QPalette::Dark));
-        painter.drawEllipse(QPointF(left, top), 2.6, 2.6);
-        painter.drawEllipse(QPointF(right, top), 2.6, 2.6);
-    }
+
     painter.setPen(Qt::NoPen);
     painter.setBrush(palette().color(QPalette::Text));
     painter.drawRoundedRect(QRectF(width() / 2.0 - 20, 2, 40, 3), 1.5, 1.5);
+}
+
+// Painted on the RopeOverlay above the card list: one sagging rope anchored
+// across the cards row. Delegates drop a string and pin from each card up to
+// this line, so the rope must sit exactly at the delegates' anchor height.
+void RackWindow::paintRope(QPainter& painter)
+{
+    if (!m_expanded || m_view != View::Screenshots || m_list->count() == 0) {
+        return;
+    }
+    const QRect itemRect = m_list->visualItemRect(m_list->item(0));
+    const qreal top =
+      m_list->viewport()->mapTo(this, QPoint(0, itemRect.top())).y() +
+      RackRopeOffset;
+    const qreal left = m_body->geometry().left() + 14;
+    const qreal right = m_body->geometry().right() - 14;
+    QPainterPath rope;
+    rope.moveTo(QPointF(left, top));
+    rope.quadTo(QPointF((left + right) / 2.0, top + 12), QPointF(right, top));
+
+    // Soft shadow under the rope, then the rope itself: the contrast pair
+    // keeps the line visible on both light and dark card content.
+    QColor shadow = palette().color(QPalette::Shadow);
+    shadow.setAlpha(90);
+    painter.setPen(QPen(shadow, 3.2, Qt::SolidLine, Qt::RoundCap));
+    painter.setBrush(Qt::NoBrush);
+    QPainterPath ropeShadow;
+    ropeShadow.moveTo(QPointF(left, top + 1.2));
+    ropeShadow.quadTo(QPointF((left + right) / 2.0, top + 13.2),
+                      QPointF(right, top + 1.2));
+    painter.drawPath(ropeShadow);
+
+    painter.setPen(
+      QPen(palette().color(QPalette::Dark), 2.0, Qt::SolidLine, Qt::RoundCap));
+    painter.drawPath(rope);
+
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(palette().color(QPalette::Dark));
+    painter.drawEllipse(QPointF(left, top), 3.2, 3.2);
+    painter.drawEllipse(QPointF(right, top), 3.2, 3.2);
 }
 
 void RackWindow::changeEvent(QEvent* event)

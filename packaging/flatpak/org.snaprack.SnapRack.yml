@@ -1,4 +1,4 @@
-app-id: org.flameshot.Flameshot
+app-id: org.snaprack.SnapRack
 runtime: org.kde.Platform
 runtime-version: '6.10'
 sdk: org.kde.Sdk

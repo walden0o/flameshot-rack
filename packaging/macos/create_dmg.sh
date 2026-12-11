@@ -25,6 +25,33 @@ echo "Using temp directory: $TEMP_DIR"
 
 cp -R "$APP_PATH" "$TEMP_DIR/"
 
+APP_NAME=$(basename "$APP_PATH")
+
+# Re-sign the app bundle as the final mutation before packaging. Incremental
+# builds can replace bundle resources (e.g. the regenerated icon) without
+# re-running the post-build signing steps, which breaks the seal; Gatekeeper
+# then reports the app as "damaged" instead of merely unidentified.
+if [ -n "$APP_SIGN_IDENTITY" ] && [ "$APP_SIGN_IDENTITY" != "" ]; then
+    echo "Re-signing app bundle with identity: $APP_SIGN_IDENTITY"
+    codesign --force --deep --sign "$APP_SIGN_IDENTITY" --options runtime --timestamp "$TEMP_DIR/$APP_NAME"
+else
+    echo "Re-signing app bundle with ad hoc signature"
+    codesign --force --deep --sign - "$TEMP_DIR/$APP_NAME"
+fi
+
+if [ $? -ne 0 ]; then
+    echo "Failed to sign app bundle"
+    rm -rf "$TEMP_DIR"
+    exit 1
+fi
+
+# Verify the seal is intact so a broken bundle never ships
+if ! codesign --verify --deep --strict "$TEMP_DIR/$APP_NAME"; then
+    echo "App bundle signature verification failed, refusing to package"
+    rm -rf "$TEMP_DIR"
+    exit 1
+fi
+
 # Create Applications symlink
 ln -s /Applications "$TEMP_DIR/Applications"
 
@@ -36,7 +63,7 @@ echo "Creating DMG with size: ${SIZE}k"
 
 # Create DMG
 hdiutil create -srcfolder "$TEMP_DIR" \
-    -volname "Flameshot" \
+    -volname "SnapRack" \
     -fs HFS+ \
     -fsargs "-c c=64,a=16,e=16" \
     -format UDZO \

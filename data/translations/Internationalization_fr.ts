@@ -2374,8 +2374,8 @@ Vous devrez probablement remplacer le signe &apos;#&apos; par &apos;\#FFF&apos;<
         <translation type="vanished">L&apos;adaptateur universel de capture d&apos;écran Wayland nécessite Grim comme composant de capture d&apos;écran de Wayland. Si le composant de capture d&apos;écran est manquant, veuillez l&apos;installer&#x202f;!</translation>
     </message>
     <message>
-        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in flameshot.ini to activate the grim-based general wayland screenshot adapter</source>
-        <translation type="vanished">Si le paramètre useGrimAdapter n&apos;est pas activé, le protocole dbus sera utilisé. Il convient de noter que l&apos;utilisation du protocole dbus sous Wayland n&apos;est pas recommandée. Il est recommandé d&apos;activer le paramètre useGrimAdapter dans flameshot.ini pour activer l&apos;adaptateur de capture d&apos;écran Wayland général basé sur grim</translation>
+        <source>If the useGrimAdapter setting is not enabled, the dbus protocol will be used. It should be noted that using the dbus protocol under wayland is not recommended. It is recommended to enable the useGrimAdapter setting in snaprack.ini to activate the grim-based general wayland screenshot adapter</source>
+        <translation type="vanished">Si le paramètre useGrimAdapter n&apos;est pas activé, le protocole dbus sera utilisé. Il convient de noter que l&apos;utilisation du protocole dbus sous Wayland n&apos;est pas recommandée. Il est recommandé d&apos;activer le paramètre useGrimAdapter dans snaprack.ini pour activer l&apos;adaptateur de capture d&apos;écran Wayland général basé sur grim</translation>
     </message>
     <message>
         <source>grim&apos;s screenshot component is implemented based on wlroots, it may not be used in GNOME or similar desktop environments</source>

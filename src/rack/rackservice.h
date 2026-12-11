@@ -48,6 +48,9 @@ private:
     bool m_enabled;
     bool m_clipboardBlocked;
     bool m_storageLoaded;
+#ifdef Q_OS_MACOS
+    long m_lastPasteboardChangeCount = -1;
+#endif
 
     static RackService* m_instance;
 };

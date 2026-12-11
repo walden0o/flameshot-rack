@@ -1,5 +1,6 @@
 #include "flameshotdaemon.h"
 #include "core/flameshot.h"
+#include "rack/rackplatform.h"
 #include "rack/rackservice.h"
 #include "rack/rackwindow.h"
 #include "tools/pin/pinwidget.h"
@@ -16,17 +17,12 @@
 #include <QIODevice>
 #include <QPixmap>
 #include <QRect>
+#include <QThread>
 
-namespace {
-
-// The rack relies on global pointer polling and an always-on-top frameless
-// window, which only work on X11.
-bool rackPlatformSupported()
-{
-    return QGuiApplication::platformName() == QLatin1String("xcb");
-}
-
-} // namespace
+#ifdef Q_OS_MACOS
+#  include <objc/message.h>
+#  include <objc/runtime.h>
+#endif
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include <QDBusConnection>
@@ -52,6 +48,10 @@ bool rackPlatformSupported()
 
 #ifdef Q_OS_WIN
 #include "core/globalshortcutfilter.h"
+#endif
+
+#ifdef Q_OS_MACOS
+#include "core/globalshortcutmac.h"
 #endif
 
 namespace {
@@ -142,9 +142,41 @@ FlameshotDaemon::FlameshotDaemon()
 #endif
 }
 
+#ifdef Q_OS_MACOS
+// A background accessory application is a prime App Nap candidate, and once
+// napped its timers (the rack hover polling among them) stop firing. Opt out
+// for the lifetime of the process while still allowing idle system sleep.
+static void disableAppNap()
+{
+    static bool done = false;
+    if (done) {
+        return;
+    }
+    done = true;
+    id processInfo = reinterpret_cast<id (*)(Class, SEL)>(objc_msgSend)(
+      objc_getClass("NSProcessInfo"), sel_registerName("processInfo"));
+    if (!processInfo) {
+        return;
+    }
+    id reason = reinterpret_cast<id (*)(Class, SEL, const char*)>(
+      objc_msgSend)(objc_getClass("NSString"),
+                    sel_registerName("stringWithUTF8String:"),
+                    "Rack hover polling must keep running");
+    // NSActivityUserInitiatedAllowingIdleSystemSleep = 0x00FFFFFFULL
+    reinterpret_cast<id (*)(id, SEL, unsigned long long, id)>(objc_msgSend)(
+      processInfo,
+      sel_registerName("beginActivityWithOptions:reason:"),
+      0x00FFFFFFULL,
+      reason);
+}
+#endif
+
 void FlameshotDaemon::start()
 {
     if (!m_instance) {
+#ifdef Q_OS_MACOS
+        disableAppNap();
+#endif
         m_instance = new FlameshotDaemon();
         // Tray icon needs FlameshotDaemon::instance() to be non-null
         m_instance->initTrayIcon();
@@ -166,7 +198,7 @@ void FlameshotDaemon::createPin(const QPixmap& capture, QRect geometry)
     // A QPixmap loses its device pixel ratio when streamed, so send it along.
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
   (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-    auto kdsa = KDSingleApplication(QStringLiteral("org.flameshot.Flameshot"));
+    auto kdsa = KDSingleApplication(QStringLiteral("org.snaprack.SnapRack"));
     stream << QStringLiteral("attachPin") << capture << geometry
            << capture.devicePixelRatio();
     kdsa.sendMessage(data);
@@ -180,7 +212,7 @@ void FlameshotDaemon::createPin(const QPixmap& capture, QRect geometry)
 
 void FlameshotDaemon::hangOnRack(const QPixmap& capture)
 {
-    if (!ConfigHandler().rackEnabled() || !rackPlatformSupported()) {
+    if (!ConfigHandler().rackEnabled() || !rackplatform::rackSupported()) {
         return;
     }
     if (instance()) {
@@ -193,7 +225,7 @@ void FlameshotDaemon::hangOnRack(const QPixmap& capture)
 
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
   (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-    auto kdsa = KDSingleApplication(QStringLiteral("org.flameshot.Flameshot"));
+    auto kdsa = KDSingleApplication(QStringLiteral("org.snaprack.SnapRack"));
     stream << QStringLiteral("attachRack") << capture
            << capture.devicePixelRatio();
     kdsa.sendMessage(data);
@@ -217,7 +249,7 @@ void FlameshotDaemon::copyToClipboard(const QPixmap& capture)
 
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
   (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-    auto kdsa = KDSingleApplication(QStringLiteral("org.flameshot.Flameshot"));
+    auto kdsa = KDSingleApplication(QStringLiteral("org.snaprack.SnapRack"));
     stream << QStringLiteral("attachScreenshotToClipboard") << capture;
     kdsa.sendMessage(data);
 #else
@@ -240,7 +272,7 @@ void FlameshotDaemon::copyToClipboard(const QString& text,
 
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
   (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-    auto kdsa = KDSingleApplication(QStringLiteral("org.flameshot.Flameshot"));
+    auto kdsa = KDSingleApplication(QStringLiteral("org.snaprack.SnapRack"));
     QByteArray data;
     QDataStream stream(&data, QIODevice::WriteOnly);
     stream << QStringLiteral("attachTextToClipboard") << text << notification;
@@ -322,7 +354,7 @@ void FlameshotDaemon::checkForUpdates()
                 QDesktopServices::openUrl(QUrl(m_appLatestUrl));
             } else {
                 sendTrayNotification(tr("You have the latest version"),
-                                     "Flameshot");
+                                     "SnapRack");
             }
         }
     }
@@ -400,7 +432,7 @@ void FlameshotDaemon::attachRackService()
 
 void FlameshotDaemon::attachRack(const QPixmap& pixmap)
 {
-    if (!rackPlatformSupported()) {
+    if (!rackplatform::rackSupported()) {
         return;
     }
     if (!m_rack) {
@@ -417,7 +449,7 @@ void FlameshotDaemon::updateRackService()
     ConfigHandler config;
     const bool wantService =
       config.rackEnabled() || config.rackClipboardHistory();
-    if (!wantService || !rackPlatformSupported()) {
+    if (!wantService || !rackplatform::rackSupported()) {
         if (!m_rack) {
             return;
         }
@@ -446,18 +478,28 @@ void FlameshotDaemon::setRackCaptureActive(bool active)
 {
     if (instance()) {
         instance()->applyRackCaptureActive(active);
+#ifdef Q_OS_MACOS
+        if (active) {
+            // QWidget::hide() only queues the window server transaction;
+            // the compositor still shows the rack for a frame or two, so a
+            // screen grab issued immediately afterwards would capture the
+            // rack pixels. Give the window server a beat before grabbing.
+            qApp->processEvents();
+            QThread::msleep(100);
+        }
+#endif
         return;
     }
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-    if (!ConfigHandler().rackEnabled() || !rackPlatformSupported()) {
+    if (!ConfigHandler().rackEnabled() || !rackplatform::rackSupported()) {
         return;
     }
     // No rack to hide unless the daemon is already running; a blocking
     // call here would otherwise activate it just for this.
     const QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected() || !bus.interface()->isServiceRegistered(
-                                QStringLiteral("org.flameshot.Flameshot"))) {
+                                QStringLiteral("org.snaprack.SnapRack"))) {
         return;
     }
     QDBusMessage m = createMethodCall(QStringLiteral("rackCaptureActive"));
@@ -550,6 +592,11 @@ void FlameshotDaemon::initTrayIcon()
     GlobalShortcutFilter* nativeFilter = new GlobalShortcutFilter(this);
     qApp->installNativeEventFilter(nativeFilter);
 #endif
+#if defined(Q_OS_MACOS)
+    // The manager owns its Carbon registrations and reacts to configuration
+    // changes by itself; the daemon only needs to keep it alive.
+    new MacGlobalShortcutManager(this);
+#endif
 }
 
 void FlameshotDaemon::enableTrayIcon(bool enable)
@@ -589,7 +636,7 @@ void FlameshotDaemon::handleReplyCheckUpdates(QNetworkReply* reply)
             }
         } else if (m_showManualCheckAppUpdateStatus) {
             sendTrayNotification(tr("You have the latest version"),
-                                 "Flameshot");
+                                 "SnapRack");
         }
     } else {
         qWarning() << "Failed to get information about the latest version. "
@@ -598,7 +645,7 @@ void FlameshotDaemon::handleReplyCheckUpdates(QNetworkReply* reply)
             if (FlameshotDaemon::instance()) {
                 FlameshotDaemon::instance()->sendTrayNotification(
                   tr("Failed to get information about the latest version."),
-                  "Flameshot");
+                  "SnapRack");
             }
         }
     }
@@ -610,7 +657,7 @@ void FlameshotDaemon::handleReplyCheckUpdates(QNetworkReply* reply)
 QDBusMessage FlameshotDaemon::createMethodCall(const QString& method)
 {
     QDBusMessage m =
-      QDBusMessage::createMethodCall(QStringLiteral("org.flameshot.Flameshot"),
+      QDBusMessage::createMethodCall(QStringLiteral("org.snaprack.SnapRack"),
                                      QStringLiteral("/"),
                                      QLatin1String(""),
                                      method);

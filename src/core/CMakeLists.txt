@@ -30,3 +30,7 @@ endif ()
 if (WIN32)
     target_sources(flameshot PRIVATE globalshortcutfilter.h globalshortcutfilter.cpp)
 endif ()
+
+if (APPLE)
+    target_sources(flameshot PRIVATE globalshortcutmac.h globalshortcutmac.cpp)
+endif ()

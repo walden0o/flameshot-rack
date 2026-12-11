@@ -101,7 +101,7 @@ _flameshot() {
         "screen:Capture a single screen (one monitor)"
         "full:Capture the entire desktop (all monitors)"
         "launcher:Open the capture launcher"
-        "config:Configure Flameshot"
+        "config:Configure SnapRack"
     )
 
     _arguments -C -s -S -n \

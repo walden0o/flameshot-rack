@@ -12,6 +12,8 @@
 #include <QSet>
 #include <QTimer>
 #include <QWidget>
+
+class QPainter;
 #include <optional>
 
 class QLabel;
@@ -57,12 +59,15 @@ signals:
 
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
     void changeEvent(QEvent* event) override;
     void closeEvent(QCloseEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
 
 private:
+    void paintRope(QPainter& painter);
+    friend class RopeOverlay;
     [[nodiscard]] RackContentModel& currentModel() const;
     [[nodiscard]] bool interacting() const;
     [[nodiscard]] RackInteractionState interactionState() const;
@@ -104,6 +109,7 @@ private:
     QToolButton* m_clearHistory;
     QLineEdit* m_search;
     QListWidget* m_list;
+    QWidget* m_ropeOverlay;
     QTimer m_closeTimer;
     QTimer m_pointerTimer;
     QPropertyAnimation m_animation;

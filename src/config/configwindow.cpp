@@ -8,6 +8,7 @@
 #include "config/modulespage.h"
 #include "config/shortcutswidget.h"
 #include "config/visualseditor.h"
+#include "rack/rackplatform.h"
 #include "utils/colorutils.h"
 #include "utils/confighandler.h"
 #include "utils/globalvalues.h"
@@ -68,9 +69,9 @@ ConfigWindow::ConfigWindow(QWidget* parent)
     QString modifier =
       isDark ? PathInfo::whiteIconPath() : PathInfo::blackIconPath();
 
-    // modules (landing page) — the rack services it controls only run on
-    // X11; on other platforms the toggles would be dead switches.
-    if (QGuiApplication::platformName() == QLatin1String("xcb")) {
+    // Modules (landing page) — hidden where the rack platform is
+    // unsupported (e.g. Wayland), since its toggles would be dead switches.
+    if (rackplatform::rackSupported()) {
         m_modulesPage = new ModulesPage();
         addPage(m_modulesPage,
                 QIcon(QStringLiteral(":/img/settings/nav_modules.svg")),

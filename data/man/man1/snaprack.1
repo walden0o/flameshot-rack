@@ -16,12 +16,12 @@
 .\" .sp <n>    insert n+1 empty lines
 .\" for manpage-specific macros, see man(7)
 .SH NAME
-Flameshot \- Powerful yet simple-to-use screenshot software
+SnapRack \- Powerful yet simple-to-use screenshot software
 .SH SYNOPSIS
 .B flameshot
 [subcommands] [arguments]
 .br
-.B flameshot gui
+.B snaprack gui
 [gui arguments]
 .br
 .B flameshot screen
@@ -30,7 +30,7 @@ Flameshot \- Powerful yet simple-to-use screenshot software
 .B flameshot full
 [fullscreen arguments]
 .br
-.B flameshot config
+.B snaprack config
 [config arguments]
 .br
 .B flameshot launcher
@@ -55,11 +55,11 @@ https://github.com/flameshot-org/flameshot
 .\"----------------------------------------------------------------------------
 .SH "SUBCOMMANDS"
 .PP
-Per default without subcommands, \fBflameshot\fR runs Flameshot in the background and adds a tray icon for configuration. Note that it will not take a screenshot unless you define one of the modes though the subcommands. There are various subcommands that can be used to use flameshot in different modes:
+Per default without subcommands, \fBflameshot\fR runs SnapRack in the background and adds a tray icon for configuration. Note that it will not take a screenshot unless you define one of the modes though the subcommands. There are various subcommands that can be used to use flameshot in different modes:
 .
 .TP
 .B gui
-Running Flameshot in \fBgui\fR mode would let the user select the region from which the screenshot should be taken and then allow them to annotate the screenshot.
+Running SnapRack in \fBgui\fR mode would let the user select the region from which the screenshot should be taken and then allow them to annotate the screenshot.
 .
 .TP
 .B full
@@ -125,7 +125,7 @@ Valid for subcommands: config
 .PP
 \-d, \-\-delay <milliseconds>
 .RS 4
-How many milliseconds should Flameshot wait before taking the screenshot
+How many milliseconds should SnapRack wait before taking the screenshot
 .br
 Valid for subcommands: full, gui, screen
 .RE
@@ -254,15 +254,15 @@ Start flameshot and have it running in background. If enabled,
 an icon will appear in the tray area of current desktop environment.
 .
 .TP
-.B flameshot gui
+.B snaprack gui
 Capture with GUI.
 .
 .TP
-\fBflameshot gui\fR \-p /path/to/captures
+\fBsnaprack gui\fR \-p /path/to/captures
 Capture with GUI and custom save path.
 .
 .TP
-\fBflameshot gui\fR \-d 2000
+\fBsnaprack gui\fR \-d 2000
 Open GUI with a delay of 2 seconds.
 .
 .TP
@@ -311,7 +311,7 @@ Upstream project homepage:
 .SH "AUTHOR"
 .PP
 .ad l
-.B Flameshot
+.B SnapRack
 was initially written by
 .MT izhe@\:hotmail.es
 lupoDharkael

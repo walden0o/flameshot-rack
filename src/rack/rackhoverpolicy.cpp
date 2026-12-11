@@ -58,11 +58,13 @@ bool rackInHotZone(const QRect& screen,
                    const QPoint& cursor,
                    RackPosition position)
 {
-    // Hover anywhere above the collapsed handle's lane triggers expansion.
-    const QRect handle = rackTargetGeometry(screen, available, false, position);
+    // Hover anywhere above the rack's lane triggers expansion. Use the
+    // expanded panel's lane rather than the collapsed handle: in hover mode
+    // the handle is never visible, so users cannot be expected to aim at it.
+    const QRect lane = rackTargetGeometry(screen, available, true, position);
     return cursor.y() >= screen.top() && cursor.y() <= available.top() + 8 &&
-           cursor.x() >= handle.left() - 40 &&
-           cursor.x() <= handle.right() + 40;
+           cursor.x() >= lane.left() - 20 &&
+           cursor.x() <= lane.right() + 20;
 }
 
 bool rackInHoverArea(const QRect& window,

@@ -13,6 +13,12 @@
 #include <QMimeData>
 #include <QSet>
 #include <QSettings>
+#include <QTimer>
+
+#ifdef Q_OS_MACOS
+#include <objc/message.h>
+#include <objc/runtime.h>
+#endif
 #include <QStandardPaths>
 
 RackService* RackService::m_instance = nullptr;
@@ -31,6 +37,47 @@ QDir rackStorageDir(const QString& name)
                           QFileDevice::ReadOwner | QFileDevice::WriteOwner |
                             QFileDevice::ExeOwner);
     return dir;
+}
+
+// One-time migration of rack storage from the legacy flameshot branding:
+// AppDataLocation moved from <org=flameshot>/<app=flameshot> to
+// snaprack/snaprack; copy the old tree if the new one is empty.
+void migrateLegacyRackStorage()
+{
+    QDir current(
+      QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
+    // The new data directory may not exist yet on first launch, so resolve the
+    // two parent levels lexically instead of using QDir::cdUp() (which can
+    // fail before the directory has been created).
+    const QString dataRoot =
+      QDir::cleanPath(current.absoluteFilePath(QStringLiteral("../..")));
+    const QDir legacyRack(dataRoot +
+                          QStringLiteral("/flameshot/flameshot/rack"));
+    const QDir currentRack(current.filePath(QStringLiteral("rack")));
+    bool currentHasEntries = false;
+    for (const QString& sub :
+         { QStringLiteral("screenshots"), QStringLiteral("clipboard") }) {
+        const QDir dst(currentRack.filePath(sub));
+        if (!dst.entryList(QDir::Files | QDir::NoDotAndDotDot).isEmpty()) {
+            currentHasEntries = true;
+            break;
+        }
+    }
+    if (!legacyRack.exists() || currentHasEntries) {
+        return;
+    }
+    for (const QString& sub :
+         { QStringLiteral("screenshots"), QStringLiteral("clipboard") }) {
+        const QDir src(legacyRack.filePath(sub));
+        if (!src.exists()) {
+            continue;
+        }
+        const QString dstPath = currentRack.filePath(sub);
+        currentRack.mkpath(sub);
+        for (const QString& file : src.entryList(QDir::Files)) {
+            QFile::copy(src.filePath(file), QDir(dstPath).filePath(file));
+        }
+    }
 }
 
 void persistModel(const RackContentModel& model, const QString& name)
@@ -138,6 +185,22 @@ void wipeStorage(const QString& name)
     rackStorageDir(name).removeRecursively();
 }
 
+#ifdef Q_OS_MACOS
+long macPasteboardChangeCount()
+{
+    static id pasteboard = nullptr;
+    if (!pasteboard) {
+        pasteboard = reinterpret_cast<id (*)(Class, SEL)>(objc_msgSend)(
+          objc_getClass("NSPasteboard"), sel_registerName("generalPasteboard"));
+    }
+    if (!pasteboard) {
+        return 0;
+    }
+    return reinterpret_cast<long (*)(id, SEL)>(objc_msgSend)(
+      pasteboard, sel_registerName("changeCount"));
+}
+#endif
+
 } // namespace
 
 RackService::RackService(QObject* parent)
@@ -151,6 +214,27 @@ RackService::RackService(QObject* parent)
             &QClipboard::dataChanged,
             this,
             &RackService::onClipboardChanged);
+
+#ifdef Q_OS_MACOS
+    // Qt on macOS re-reads the system pasteboard mainly on application
+    // activation, which a background accessory app rarely receives, so
+    // QClipboard::dataChanged is unreliable here. Poll the NSPasteboard
+    // change count instead and forward changes manually.
+    auto* clipboardPoll = new QTimer(this);
+    clipboardPoll->setInterval(500);
+    connect(clipboardPoll, &QTimer::timeout, this, [this] {
+        const long count = macPasteboardChangeCount();
+        if (m_lastPasteboardChangeCount < 0) {
+            m_lastPasteboardChangeCount = count;
+            return;
+        }
+        if (count != m_lastPasteboardChangeCount) {
+            m_lastPasteboardChangeCount = count;
+            onClipboardChanged();
+        }
+    });
+    clipboardPoll->start();
+#endif
 }
 
 RackService* RackService::instance()
@@ -177,6 +261,7 @@ void RackService::ensureStarted()
     }
     if (!m_storageLoaded) {
         m_storageLoaded = true;
+        migrateLegacyRackStorage();
         m_model.restore(loadEntries(QStringLiteral("screenshots")));
         if (ConfigHandler().rackClipboardHistory()) {
             m_clipboardModel.restore(loadEntries(QStringLiteral("clipboard")));
