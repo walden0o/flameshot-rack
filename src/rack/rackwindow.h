@@ -8,6 +8,7 @@
 #include "rackhoverpolicy.h"
 
 #include <QDir>
+#include <QElapsedTimer>
 #include <QPropertyAnimation>
 #include <QSet>
 #include <QTimer>
@@ -112,5 +113,6 @@ private:
     QWidget* m_ropeOverlay;
     QTimer m_closeTimer;
     QTimer m_pointerTimer;
+    QElapsedTimer m_hotZoneSince;
     QPropertyAnimation m_animation;
 };

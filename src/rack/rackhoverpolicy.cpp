@@ -63,8 +63,7 @@ bool rackInHotZone(const QRect& screen,
     // the handle is never visible, so users cannot be expected to aim at it.
     const QRect lane = rackTargetGeometry(screen, available, true, position);
     return cursor.y() >= screen.top() && cursor.y() <= available.top() + 8 &&
-           cursor.x() >= lane.left() - 20 &&
-           cursor.x() <= lane.right() + 20;
+           cursor.x() >= lane.left() - 20 && cursor.x() <= lane.right() + 20;
 }
 
 bool rackInHoverArea(const QRect& window,
@@ -91,8 +90,9 @@ RackPointerAction rackPointerAction(const RackPointerState& state)
         return RackPointerAction::None;
     }
     if (!state.expanded) {
-        return state.inHotZone ? RackPointerAction::Expand
-                               : RackPointerAction::None;
+        return state.inHotZone && state.hotZoneDwellMs >= RackExpandDwellMs
+                 ? RackPointerAction::Expand
+                 : RackPointerAction::None;
     }
     if (state.inHoverArea || state.interacting) {
         return state.collapsePending ? RackPointerAction::CancelCollapse

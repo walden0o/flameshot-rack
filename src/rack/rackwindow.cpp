@@ -561,13 +561,24 @@ void RackWindow::trackPointer()
     }
     const QPoint cursor = QCursor::pos();
     QScreen* hovered = m_expanded ? nullptr : QGuiApplication::screenAt(cursor);
+    const bool inHotZone =
+      hovered && rackInHotZone(hovered->geometry(),
+                               hovered->availableGeometry(),
+                               cursor,
+                               rackPositionFromName(m_position));
+    if (inHotZone) {
+        if (!m_hotZoneSince.isValid()) {
+            m_hotZoneSince.start();
+        }
+    } else {
+        m_hotZoneSince.invalidate();
+    }
     const RackPointerState state{
         .mode = rackDisplayModeFromName(m_mode),
         .expanded = m_expanded,
-        .inHotZone = hovered && rackInHotZone(hovered->geometry(),
-                                              hovered->availableGeometry(),
-                                              cursor,
-                                              rackPositionFromName(m_position)),
+        .inHotZone = inHotZone,
+        .hotZoneDwellMs =
+          inHotZone ? static_cast<int>(m_hotZoneSince.elapsed()) : 0,
         .inHoverArea = m_expanded && pointerInHoverArea(cursor),
         .interacting = interacting(),
         .collapsePending = m_closeTimer.isActive()

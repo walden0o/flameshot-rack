@@ -11,6 +11,10 @@
 inline constexpr int RackCollapseDelayMs = 200;
 inline constexpr int RackAnimationMs = 170;
 inline constexpr int RackPointerPollMs = 50;
+// The cursor must rest inside the hot zone for this long before the rack
+// expands. Passing through the top edge for unrelated clicks (window
+// buttons, browser UI) must never unfold the clothesline.
+inline constexpr int RackExpandDwellMs = 400;
 
 enum class RackDisplayMode
 {
@@ -67,6 +71,7 @@ struct RackPointerState
     RackDisplayMode mode = RackDisplayMode::Hover;
     bool expanded = false;
     bool inHotZone = false;
+    int hotZoneDwellMs = 0;
     bool inHoverArea = false;
     bool interacting = false;
     bool collapsePending = false;
