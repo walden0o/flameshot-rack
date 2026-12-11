@@ -3,6 +3,16 @@
 All notable changes to SnapRack are documented here. The project is a hard
 fork of flameshot; versioning continues from the upstream-inherited 15.0.0.
 
+## [15.1.1] - 2026-12-12
+
+### Fixed
+- The rack no longer unfolds while the user operates menus, tray icons or
+  window controls sharing the top screen edge: any mouse click suppresses
+  expansion until the cursor has left the hot zone and re-entered it.
+  Clicking is now detected globally on all three platforms (X11 pointer
+  polling, Windows GetAsyncKeyState, macOS NSEvent.pressedMouseButtons),
+  requiring no additional permissions anywhere.
+
 ## [15.1.0] - 2026-12-11
 
 ### Added
