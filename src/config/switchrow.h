@@ -15,6 +15,10 @@ public:
     explicit SwitchRow(const QString& text, QWidget* parent = nullptr);
 
     QSize sizeHint() const override;
+    // QCheckBox::hitButton defers to the style's click rect, which the
+    // settings stylesheet computes as a tiny indicator-only area — most of
+    // the row becomes dead to clicks. The whole row is the switch.
+    bool hitButton(const QPoint& pos) const override;
 
 protected:
     void paintEvent(QPaintEvent* event) override;

@@ -25,6 +25,11 @@ QSize SwitchRow::sizeHint() const
     return { 200, ROW_HEIGHT };
 }
 
+bool SwitchRow::hitButton(const QPoint& pos) const
+{
+    return rect().contains(pos);
+}
+
 void SwitchRow::enterEvent(QEnterEvent* event)
 {
     update();
