@@ -69,13 +69,13 @@ SPDX-License-Identifier: CC0-1.0
     </screenshot>
   </screenshots>
 
-  <url type="homepage">https://github.com/flameshot-org/flameshot</url>
-  <url type="bugtracker">https://github.com/flameshot-org/flameshot/issues</url>
+  <url type="homepage">https://github.com/walden0o/snaprack</url>
+  <url type="bugtracker">https://github.com/walden0o/snaprack/issues</url>
   <url type="translate">https://hosted.weblate.org/projects/flameshot/</url>
-  <url type="contribute">https://github.com/flameshot-org/flameshot/blob/master/docs/CONTRIBUTING.md</url>
-  <url type="vcs-browser">https://github.com/flameshot-org/flameshot/</url>
+  <url type="contribute">https://github.com/walden0o/snaprack</url>
+  <url type="vcs-browser">https://github.com/walden0o/snaprack/</url>
 
-  <update_contact>https://github.com/flameshot-org/flameshot/issues/new</update_contact>
+  <update_contact>https://github.com/walden0o/snaprack/issues/new</update_contact>
 
   <launchable type="desktop-id">org.snaprack.SnapRack.desktop</launchable>
 
