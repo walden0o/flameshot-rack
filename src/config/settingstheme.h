@@ -23,9 +23,7 @@ inline bool dark()
     if (forced == "light") {
         return false;
     }
-    return QApplication::palette()
-             .color(QPalette::Window)
-             .lightness() < 128;
+    return QApplication::palette().color(QPalette::Window).lightness() < 128;
 }
 
 inline QHash<QString, QString> tokens()

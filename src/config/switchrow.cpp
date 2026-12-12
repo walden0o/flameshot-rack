@@ -65,12 +65,16 @@ void SwitchRow::paintEvent(QPaintEvent*)
 
     if ((underMouse() || hasFocus()) && isEnabled()) {
         p.setPen(Qt::NoPen);
-        p.setBrush(QColor(settingstheme::token(underMouse() ? QStringLiteral("rowHover") : QStringLiteral("rowFocus"))));
+        p.setBrush(QColor(
+          settingstheme::token(underMouse() ? QStringLiteral("rowHover")
+                                            : QStringLiteral("rowFocus"))));
         p.drawRoundedRect(r.adjusted(2, 1, -2, -1), 6, 6);
     }
 
     // label
-    p.setPen(isEnabled() ? QColor(settingstheme::token(QStringLiteral("text"))) : QColor(settingstheme::token(QStringLiteral("textMuted"))));
+    p.setPen(isEnabled()
+               ? QColor(settingstheme::token(QStringLiteral("text")))
+               : QColor(settingstheme::token(QStringLiteral("textMuted"))));
     QRect textRect = r.adjusted(H_MARGIN, 0, -(PILL_W + H_MARGIN * 2), 0);
     const QString elided =
       fontMetrics().elidedText(text(), Qt::ElideRight, textRect.width());
@@ -83,7 +87,8 @@ void SwitchRow::paintEvent(QPaintEvent*)
     const bool on = isChecked();
 
     p.setPen(Qt::NoPen);
-    QColor trackColor(on ? settingstheme::accent() : settingstheme::token(QStringLiteral("pillOff")));
+    QColor trackColor(on ? settingstheme::accent()
+                         : settingstheme::token(QStringLiteral("pillOff")));
     if (!isEnabled()) {
         trackColor.setAlpha(120);
     }

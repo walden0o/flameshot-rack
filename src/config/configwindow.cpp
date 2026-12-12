@@ -3,10 +3,10 @@
 
 #include "configwindow.h"
 #include "config/configresolver.h"
-#include "config/settingstheme.h"
 #include "config/filenameeditor.h"
 #include "config/generalconf.h"
 #include "config/modulespage.h"
+#include "config/settingstheme.h"
 #include "config/shortcutswidget.h"
 #include "config/visualseditor.h"
 #include "rack/rackplatform.h"
@@ -147,9 +147,9 @@ void ConfigWindow::addPage(QWidget* widget,
                            QWidget*& tabOut)
 {
     tabOut = new QWidget();
-    tabOut->setStyleSheet(QStringLiteral("background: %1;")
-                            .arg(settingstheme::token(
-                              QStringLiteral("pageBg"))));
+    tabOut->setStyleSheet(
+      QStringLiteral("background: %1;")
+        .arg(settingstheme::token(QStringLiteral("pageBg"))));
     auto* tabLayout = new QVBoxLayout(tabOut);
     auto* scroll = new QScrollArea(tabOut);
     scroll->setWidgetResizable(true);
@@ -158,9 +158,8 @@ void ConfigWindow::addPage(QWidget* widget,
     // The viewport autofills from the palette; align it with the themed
     // page background so no light frame shows around the content.
     QPalette vp = scroll->viewport()->palette();
-    vp.setColor(
-      QPalette::Window,
-      QColor(settingstheme::token(QStringLiteral("pageBg"))));
+    vp.setColor(QPalette::Window,
+                QColor(settingstheme::token(QStringLiteral("pageBg"))));
     scroll->viewport()->setPalette(vp);
     tabLayout->addWidget(scroll);
 

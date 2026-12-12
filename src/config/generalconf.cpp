@@ -3,8 +3,8 @@
 
 #include "generalconf.h"
 
-#include "settingstheme.h"
 #include "config/switchrow.h"
+#include "settingstheme.h"
 #include "utils/confighandler.h"
 
 #include <QCheckBox>
@@ -288,13 +288,11 @@ void GeneralConf::initScrollArea()
     // Keep the autofill viewport on the themed page color so the margins
     // around #content do not flash a light frame in dark mode.
     QPalette vp = m_scrollArea->viewport()->palette();
-    vp.setColor(
-      QPalette::Window,
-      QColor(settingstheme::token(QStringLiteral("pageBg"))));
+    vp.setColor(QPalette::Window,
+                QColor(settingstheme::token(QStringLiteral("pageBg"))));
     m_scrollArea->viewport()->setPalette(vp);
     m_scrollArea->setStyleSheet(
-      QStringLiteral(
-        "#content, #scrollArea { background: %1; border: 0px; }")
+      QStringLiteral("#content, #scrollArea { background: %1; border: 0px; }")
         .arg(settingstheme::token(QStringLiteral("pageBg"))));
     m_scrollAreaLayout = new QVBoxLayout(content);
     m_scrollAreaLayout->setContentsMargins(0, 0, 20, 0);
