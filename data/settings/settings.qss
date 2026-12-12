@@ -1,22 +1,22 @@
 /* Settings window design system — GNOME-light tokens */
 
 QWidget#SettingsWindow {
-    background: #F6F5F4;
+    background: @windowBg@;
     font-size: 13px;
-    color: #2C2C2C;
+    color: @text@;
 }
 
 /* The window is light-themed by design; keep text readable even when the
    system palette is dark. */
 QWidget#SettingsWindow QWidget {
-    color: #2C2C2C;
+    color: @text@;
 }
 
 /* ---------- Sidebar ---------- */
 QListWidget#navList {
-    background: #F6F5F4;
+    background: @sidebarBg@;
     border: none;
-    border-right: 1px solid #DCDAD7;
+    border-right: 1px solid @border@;
     padding: 16px 8px;
     outline: none;
 }
@@ -25,20 +25,20 @@ QListWidget#navList::item {
     padding-left: 12px;
     border-radius: 8px;
     margin-bottom: 4px;
-    color: #4A4A4A;
+    color: @textSecondary@;
 }
 QListWidget#navList::item:hover {
-    background: #EDEDEB;
+    background: @sidebarHover@;
 }
 QListWidget#navList::item:selected {
-    background: #E0E0DC;
-    color: #2C2C2C;
+    background: @sidebarSelected@;
+    color: @text@;
     font-weight: 600;
 }
 
 /* ---------- Pages ---------- */
-QScrollArea, QStackedWidget {
-    background: #FFFFFF;
+QScrollArea, QStackedWidget, QStackedWidget > QWidget {
+    background: @pageBg@;
     border: none;
 }
 QLabel#pageTitle {
@@ -48,21 +48,21 @@ QLabel#pageTitle {
 QLabel#sectionHeader {
     font-size: 12px;
     font-weight: 700;
-    color: #7A7A7A;
+    color: @textMuted@;
     margin: 8px 0;
 }
 QLabel#hintText {
     font-size: 12px;
-    color: #6E6E6E;
+    color: @textMuted@;
 }
 QLabel#moduleTitle {
     font-size: 15px;
     font-weight: 600;
-    color: #2C2C2C;
+    color: @text@;
 }
 QLabel#moduleDesc {
     font-size: 12px;
-    color: #6E6E6E;
+    color: @textMuted@;
 }
 QLabel#statusDot {
     min-width: 8px; max-width: 8px;
@@ -76,13 +76,13 @@ QLabel#statusDot[on="true"] {
 
 /* ---------- Cards ---------- */
 QFrame#moduleCard {
-    background: #FFFFFF;
-    border: 1px solid #DCDAD7;
+    background: @cardBg@;
+    border: 1px solid @border@;
     border-radius: 12px;
 }
 QFrame#moduleCard:hover {
-    border-color: #C4C2BF;
-    background: #FCFCFB;
+    border-color: @border@;
+    background: @cardHoverBg@;
 }
 
 /* ---------- Toggle switch ---------- */
@@ -112,9 +112,9 @@ QCheckBox {
 QCheckBox::indicator {
     width: 16px;
     height: 16px;
-    border: 1px solid #B8B6B3;
+    border: 1px solid @border@;
     border-radius: 5px;
-    background: #FFFFFF;
+    background: @cardBg@;
 }
 QCheckBox::indicator:hover {
     border-color: #3584E4;
@@ -125,14 +125,14 @@ QCheckBox::indicator:checked {
     image: url(:/img/settings/check_white.svg);
 }
 QCheckBox::indicator:disabled {
-    background: #EDEDEB;
-    border-color: #DCDAD7;
+    background: @sidebarHover@;
+    border-color: @border@;
 }
 
 /* ---------- Group boxes as flat cards ---------- */
 QGroupBox, QFrame#groupCard {
-    background: #FFFFFF;
-    border: 1px solid #DCDAD7;
+    background: @cardBg@;
+    border: 1px solid @border@;
     border-radius: 12px;
     margin-top: 6px;
     padding-top: 12px;
@@ -147,7 +147,7 @@ QGroupBox::title {
     subcontrol-position: top left;
     left: 14px;
     padding: 0 4px;
-    color: #7A7A7A;
+    color: @textMuted@;
     font-size: 12px;
     font-weight: 700;
 }
@@ -156,14 +156,14 @@ QGroupBox::title {
 QComboBox, QLineEdit, QSpinBox {
     min-height: 28px;
     padding: 0 8px;
-    background: #F6F5F4;
+    background: @inputBg@;
     border: 1px solid transparent;
     border-radius: 8px;
-    color: #2C2C2C;
+    color: @text@;
     selection-background-color: #3584E4;
 }
 QComboBox:hover, QLineEdit:hover, QSpinBox:hover {
-    border-color: #DCDAD7;
+    border-color: @border@;
 }
 QAbstractSpinBox {
     padding-right: 20px;
@@ -172,15 +172,15 @@ QAbstractSpinBox::up-button {
     subcontrol-origin: border;
     subcontrol-position: top right;
     width: 18px;
-    border-left: 1px solid #DCDAD7;
-    border-bottom: 1px solid #DCDAD7;
+    border-left: 1px solid @border@;
+    border-bottom: 1px solid @border@;
     background: transparent;
 }
 QAbstractSpinBox::down-button {
     subcontrol-origin: border;
     subcontrol-position: bottom right;
     width: 18px;
-    border-left: 1px solid #DCDAD7;
+    border-left: 1px solid @border@;
     background: transparent;
 }
 QAbstractSpinBox::up-arrow {
@@ -209,12 +209,12 @@ QComboBox::down-arrow {
     height: 12px;
 }
 QComboBox QAbstractItemView {
-    background: #FFFFFF;
-    border: 1px solid #DCDAD7;
+    background: @cardBg@;
+    border: 1px solid @border@;
     border-radius: 8px;
     padding: 4px;
-    selection-background-color: #E0E0DC;
-    selection-color: #2C2C2C;
+    selection-background-color: @sidebarSelected@;
+    selection-color: @text@;
 }
 
 /* ---------- Buttons ---------- */
@@ -222,17 +222,54 @@ QPushButton {
     min-height: 28px;
     padding: 0 14px;
     font-weight: 600;
-    background: #FFFFFF;
-    border: 1px solid #DCDAD7;
+    background: @buttonBg@;
+    border: 1px solid @border@;
     border-radius: 8px;
-    color: #2C2C2C;
+    color: @text@;
 }
 QPushButton:hover {
-    background: #F6F5F4;
+    background: @buttonHoverBg@;
 }
 
 /* checkbox rows: comfortable line height in dense option lists */
 QCheckBox {
     min-height: 26px;
     spacing: 8px;
+}
+
+/* scrollbars follow the theme */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: @pillOff@;
+    border-radius: 5px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: @textMuted@;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:horizontal {
+    background: @pillOff@;
+    border-radius: 5px;
+    min-width: 30px;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: transparent;
 }

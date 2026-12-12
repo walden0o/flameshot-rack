@@ -3,6 +3,7 @@
 
 #include "configwindow.h"
 #include "config/configresolver.h"
+#include "config/settingstheme.h"
 #include "config/filenameeditor.h"
 #include "config/generalconf.h"
 #include "config/modulespage.h"
@@ -42,7 +43,13 @@ ConfigWindow::ConfigWindow(QWidget* parent)
 
     QFile qssFile(QStringLiteral(":/settings/settings.qss"));
     if (qssFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        setStyleSheet(QString::fromUtf8(qssFile.readAll()));
+        QString qss = QString::fromUtf8(qssFile.readAll());
+        const auto theme = settingstheme::tokens();
+        for (auto it = theme.constBegin(); it != theme.constEnd(); ++it) {
+            qss.replace(QLatin1Char('@') + it.key() + QLatin1Char('@'),
+                        it.value());
+        }
+        setStyleSheet(qss);
     }
 
     auto* layout = new QHBoxLayout(this);
@@ -140,11 +147,21 @@ void ConfigWindow::addPage(QWidget* widget,
                            QWidget*& tabOut)
 {
     tabOut = new QWidget();
+    tabOut->setStyleSheet(QStringLiteral("background: %1;")
+                            .arg(settingstheme::token(
+                              QStringLiteral("pageBg"))));
     auto* tabLayout = new QVBoxLayout(tabOut);
     auto* scroll = new QScrollArea(tabOut);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setWidget(widget);
+    // The viewport autofills from the palette; align it with the themed
+    // page background so no light frame shows around the content.
+    QPalette vp = scroll->viewport()->palette();
+    vp.setColor(
+      QPalette::Window,
+      QColor(settingstheme::token(QStringLiteral("pageBg"))));
+    scroll->viewport()->setPalette(vp);
     tabLayout->addWidget(scroll);
 
     auto* item = new QListWidgetItem(icon, title, m_navList);

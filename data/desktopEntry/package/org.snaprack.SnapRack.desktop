@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=SnapRack
-Name[zh_CN]=火焰截图
+Name[zh_CN]=SnapRack
 GenericName=Screenshot tool
 GenericName[zh_CN]=屏幕截图工具
 GenericName[pl]=Zrzuty ekranu
@@ -43,7 +43,7 @@ Terminal=false
 Type=Application
 Categories=Graphics;
 StartupNotify=false
-StartupWMClass=flameshot
+StartupWMClass=snaprack
 Actions=Configure;Capture;Launcher;
 X-DBUS-StartupType=Unique
 X-DBUS-ServiceName=org.snaprack.SnapRack

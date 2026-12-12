@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
 #include "generalconf.h"
+
+#include "settingstheme.h"
 #include "config/switchrow.h"
 #include "utils/confighandler.h"
 
@@ -283,8 +285,17 @@ void GeneralConf::initScrollArea()
 
     content->setObjectName("content");
     m_scrollArea->setObjectName("scrollArea");
+    // Keep the autofill viewport on the themed page color so the margins
+    // around #content do not flash a light frame in dark mode.
+    QPalette vp = m_scrollArea->viewport()->palette();
+    vp.setColor(
+      QPalette::Window,
+      QColor(settingstheme::token(QStringLiteral("pageBg"))));
+    m_scrollArea->viewport()->setPalette(vp);
     m_scrollArea->setStyleSheet(
-      "#content, #scrollArea { background: transparent; border: 0px; }");
+      QStringLiteral(
+        "#content, #scrollArea { background: %1; border: 0px; }")
+        .arg(settingstheme::token(QStringLiteral("pageBg"))));
     m_scrollAreaLayout = new QVBoxLayout(content);
     m_scrollAreaLayout->setContentsMargins(0, 0, 20, 0);
 }

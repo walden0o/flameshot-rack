@@ -1,4 +1,6 @@
 #include "trayicon.h"
+
+#include "config/settingstheme.h"
 #include "core/capturerequest.h"
 #include "core/flameshot.h"
 #include "core/flameshotdaemon.h"
@@ -116,36 +118,46 @@ void TrayIcon::initMenu()
 
     // Match the settings-window design tokens: white card, rounded corners,
     // blue-accent hover.
-    const QString menuStyle = QStringLiteral("QMenu {"
-                                             "  background: #FFFFFF;"
-                                             "  border: 1px solid #DCDAD7;"
-                                             "  border-radius: 10px;"
-                                             "  padding: 6px;"
-                                             "}"
-                                             "QMenu::item {"
-                                             "  padding: 6px 24px 6px 12px;"
-                                             "  border-radius: 6px;"
-                                             "  color: #2C2C2C;"
-                                             "}"
-                                             "QMenu::item:selected {"
-                                             "  background: #EBF3FD;"
-                                             "  color: #1B1B1B;"
-                                             "}"
-                                             "QMenu::item:disabled {"
-                                             "  color: #9B9B9B;"
-                                             "}"
-                                             "QMenu::separator {"
-                                             "  height: 1px;"
-                                             "  background: #F0EFEE;"
-                                             "  margin: 6px 10px;"
-                                             "}"
-                                             "QMenu::icon {"
-                                             "  padding-left: 6px;"
-                                             "}"
-                                             "QMenu::indicator {"
-                                             "  width: 16px;"
-                                             "  height: 16px;"
-                                             "}");
+    const auto t = [](const char* name) {
+        return settingstheme::token(QString::fromLatin1(name));
+    };
+    const QString menuStyle =
+      QStringLiteral("QMenu {"
+                     "  background: %1;"
+                     "  border: 1px solid %2;"
+                     "  border-radius: 10px;"
+                     "  padding: 6px;"
+                     "}"
+                     "QMenu::item {"
+                     "  padding: 6px 24px 6px 12px;"
+                     "  border-radius: 6px;"
+                     "  color: %3;"
+                     "}"
+                     "QMenu::item:selected {"
+                     "  background: %4;"
+                     "  color: %3;"
+                     "}"
+                     "QMenu::item:disabled {"
+                     "  color: %5;"
+                     "}"
+                     "QMenu::separator {"
+                     "  height: 1px;"
+                     "  background: %6;"
+                     "  margin: 6px 10px;"
+                     "}")
+        .arg(t("cardBg"),
+             t("border"),
+             t("text"),
+             t("menuSelectedBg"),
+             t("textMuted"),
+             t("rowHover"))
+      + QStringLiteral("QMenu::icon {"
+                       "  padding-left: 6px;"
+                       "}"
+                       "QMenu::indicator {"
+                       "  width: 16px;"
+                       "  height: 16px;"
+                       "}");
     m_menu->setStyleSheet(menuStyle);
 
     m_captureAction = new QAction(tr("&Take Screenshot"), this);

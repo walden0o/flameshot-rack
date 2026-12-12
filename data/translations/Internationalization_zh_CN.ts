@@ -272,7 +272,7 @@
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="777"/>
         <source>Flameshot has lost focus. Keyboard shortcuts won&apos;t work until you click somewhere.</source>
-        <translation>火焰截图丢失了屏幕焦点。您需要点击一次屏幕才能正常使用键盘快捷键。</translation>
+        <translation>SnapRack丢失了屏幕焦点。您需要点击一次屏幕才能正常使用键盘快捷键。</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="783"/>
@@ -596,7 +596,7 @@ Press Space to open the side panel.</source>
 This will NOT prevent flameshot from starting.
 Please solve them manually in the configuration file.</source>
         <translation>一些键盘快捷键存在冲突。
-这不会阻碍火焰截图程序的启动。
+这不会阻碍SnapRack程序的启动。
 请在配置文件中手动解决这些问题。</translation>
     </message>
     <message>
@@ -1067,7 +1067,7 @@ Please solve them manually in the configuration file.</source>
     </message>
     <message>
         <source>This allows you to take screenshots of flameshot itself for example.</source>
-        <translation type="vanished">这样能允许您获取火焰截图自身的截图。</translation>
+        <translation type="vanished">这样能允许您获取SnapRack自身的截图。</translation>
     </message>
     <message>
         <source>Automatically close daemon when it is not needed</source>
@@ -1079,7 +1079,7 @@ Please solve them manually in the configuration file.</source>
     </message>
     <message>
         <source>Launch Flameshot</source>
-        <translation type="vanished">启动火焰截图</translation>
+        <translation type="vanished">启动SnapRack</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="448"/>
@@ -2369,11 +2369,11 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/cli/commandlineparser.cpp" line="334"/>
         <source>Per default runs Flameshot in the background and adds a tray icon for configuration.</source>
-        <translation>默认情况下火焰截图将在后台持续运行并显示一个托盘图标以方便用户控制。</translation>
+        <translation>默认情况下SnapRack将在后台持续运行并显示一个托盘图标以方便用户控制。</translation>
     </message>
     <message>
         <source>Per default runs Flameshot in the background and   adds a tray icon for configuration.</source>
-        <translation type="vanished">默认情况下，火焰截图启动后将在后台运行，并在托盘显示一个图标。</translation>
+        <translation type="vanished">默认情况下，SnapRack启动后将在后台运行，并在托盘显示一个图标。</translation>
     </message>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="83"/>
@@ -2704,7 +2704,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
         <location filename="../../src/config/setshortcutwidget.cpp" line="50"/>
         <location filename="../../src/config/setshortcutwidget.cpp" line="55"/>
         <source>Flameshot must be restarted for changes to take effect.</source>
-        <translation>火焰截图必须重新启动以使修改生效。</translation>
+        <translation>SnapRack必须重新启动以使修改生效。</translation>
     </message>
 </context>
 <context>
@@ -3055,7 +3055,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/utils/systemnotification.cpp" line="51"/>
         <source>Flameshot Info</source>
-        <translation>火焰截图消息</translation>
+        <translation>SnapRack消息</translation>
     </message>
 </context>
 <context>

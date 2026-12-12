@@ -3,6 +3,8 @@
 
 #include "pillswitch.h"
 
+#include "settingstheme.h"
+
 #include <QPainter>
 #include <QPainterPath>
 
@@ -28,7 +30,7 @@ void PillSwitch::paintEvent(QPaintEvent*)
     const bool on = isChecked();
 
     p.setPen(Qt::NoPen);
-    p.setBrush(QColor(on ? "#3584E4" : "#DCDAD7"));
+    p.setBrush(QColor(on ? settingstheme::accent() : settingstheme::token(QStringLiteral("pillOff"))));
     p.drawRoundedRect(track, 12, 12);
 
     const qreal knobR = 9;
